@@ -32,31 +32,19 @@ export function App() {
     const audio = musicRef.current;
     if (!audio) return;
     audio.volume = 0.75;
-    if (audio.paused && !musicMuted) {
-      audio.play().catch(() => {});
-    }
-  }, [musicMuted]);
+    audio.muted = false;
+    setMusicMuted(false);
+    audio.play().catch(() => {});
+  }, []);
 
   useEffect(() => {
     const audio = musicRef.current;
     if (!audio) return;
     audio.muted = musicMuted;
-    if (!musicMuted && audio.paused) {
+    if (!musicMuted && hasCompletedOpening && audio.paused) {
       audio.play().catch(() => {});
     }
-  }, [musicMuted]);
-
-  useEffect(() => {
-    // Attempt immediate autoplay; if blocked by browser policy, start on first user gesture
-    ensureMusicPlaying();
-    const unlock = () => ensureMusicPlaying();
-    window.addEventListener('pointerdown', unlock, { once: true });
-    window.addEventListener('keydown', unlock, { once: true });
-    return () => {
-      window.removeEventListener('pointerdown', unlock);
-      window.removeEventListener('keydown', unlock);
-    };
-  }, [ensureMusicPlaying]);
+  }, [musicMuted, hasCompletedOpening]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -113,12 +101,11 @@ export function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-elegantBlack text-ivory">
-      {/* Persistent Site-Wide Wedding Soundtrack (M1.mpeg) */}
+      {/* Persistent Site-Wide Wedding Soundtrack (M1.mpeg) — starts when user opens invitation */}
       <audio
         ref={musicRef}
         src={weddingConfig.media.backgroundMusic}
         loop
-        autoPlay
         preload="auto"
       />
 
@@ -144,59 +131,59 @@ export function App() {
               aria-label="الترحيب وأسماء العروسين"
               className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center"
             >
-              <RoyalGlassCard className="w-full max-w-2xl px-6 py-12 sm:px-12 sm:py-16">
+              <RoyalGlassCard className="w-full max-w-2xl px-6 py-10 sm:px-12 sm:py-14">
                 <div
-                  className="animate-cinematic mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/75 bg-gradient-to-b from-antiqueGold/25 to-royalGold/10 shadow-royal-gold"
+                  className="animate-cinematic mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-antiqueGold/60 bg-antiqueGold/10 backdrop-blur-sm"
                   style={{ animationDelay: '0.1s' }}
                 >
-                  <span dir="ltr" className="font-amiri text-2xl font-bold text-antiqueGold">
+                  <span dir="ltr" className="font-amiri text-lg font-normal tracking-[0.18em] text-antiqueGold">
                     {weddingConfig.monogram}
                   </span>
                 </div>
 
                 <p
-                  className="animate-cinematic font-tajawal text-xs font-semibold tracking-[0.26em] text-antiqueGold"
+                  className="animate-cinematic font-tajawal text-[11px] font-medium tracking-[0.32em] text-antiqueGold/90"
                   style={{ animationDelay: '0.25s' }}
                 >
                   دعوة زفاف ملكية
                 </p>
 
                 <h1
-                  className="animate-cinematic mt-5 flex flex-wrap items-center justify-center gap-5 font-ruqaa text-5xl font-bold leading-tight sm:text-7xl"
+                  className="animate-cinematic mt-4 flex flex-wrap items-center justify-center gap-4 font-amiri text-6xl font-normal leading-none sm:text-7xl"
                   style={{ animationDelay: '0.45s' }}
                 >
                   <span className="royal-gold-text">{weddingConfig.couple.first}</span>
-                  <span className="font-amiri text-3xl text-antiqueGold/90 sm:text-4xl">&amp;</span>
-                  <span dir="ltr" className="royal-gold-text font-amiri tracking-wider">
+                  <span className="font-amiri text-2xl italic text-antiqueGold/80 sm:text-3xl">&amp;</span>
+                  <span dir="ltr" className="royal-gold-text font-amiri tracking-widest">
                     {weddingConfig.couple.second}
                   </span>
                 </h1>
 
                 <div className="animate-cinematic" style={{ animationDelay: '0.65s' }}>
-                  <GoldDivider className="my-7" />
+                  <GoldDivider className="my-6 opacity-85" />
                 </div>
 
                 <p
-                  className="animate-cinematic font-ruqaa text-2xl text-ivory drop-shadow sm:text-3xl"
+                  className="animate-cinematic font-amiri text-2xl font-normal tracking-wide text-ivory/95 sm:text-3xl"
                   style={{ animationDelay: '0.8s' }}
                 >
                   {weddingConfig.families.title}
                 </p>
 
                 <div
-                  className="animate-cinematic mt-9 flex flex-wrap items-center justify-center gap-3"
+                  className="animate-cinematic mt-8 flex flex-wrap items-center justify-center gap-3.5"
                   style={{ animationDelay: '1s' }}
                 >
                   <a
                     href="#invitation-details"
-                    className="rounded-full bg-royalGold px-7 py-2.5 font-cairo text-sm font-bold text-elegantBlack transition hover:bg-antiqueGold"
+                    className="rounded-full border border-antiqueGold/75 bg-gradient-to-r from-royalGold/85 via-antiqueGold/90 to-royalGold/85 px-8 py-2.5 font-tajawal text-sm font-semibold text-elegantBlack shadow-[0_8px_28px_rgba(212,175,114,0.3)] backdrop-blur-sm transition duration-300 hover:scale-[1.03] hover:brightness-105"
                   >
                     تفاصيل الدعوة
                   </a>
                   <button
                     type="button"
                     onClick={handleReplayOpening}
-                    className="inline-flex items-center gap-2 rounded-full border border-antiqueGold/60 px-5 py-2.5 font-cairo text-xs font-semibold text-ivory transition hover:bg-white/10"
+                    className="inline-flex items-center gap-2 rounded-full border border-antiqueGold/45 bg-black/25 px-6 py-2.5 font-tajawal text-xs font-medium text-ivory/90 backdrop-blur-md transition duration-300 hover:border-antiqueGold/80 hover:bg-black/40"
                   >
                     <RotateCcw className="h-3.5 w-3.5 text-antiqueGold" />
                     <span>إعادة مشاهدة الدعوة</span>
