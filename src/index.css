@@ -34,18 +34,25 @@
 @keyframes cinematicReveal {
   0% {
     opacity: 0;
-    transform: translateY(28px) scale(0.97);
-    filter: blur(6px);
+    transform: translateY(22px) scale(0.98);
+    filter: blur(10px) brightness(1.45);
+    text-shadow: 0 0 28px rgba(212, 175, 114, 0.9);
+  }
+  65% {
+    opacity: 0.9;
+    filter: blur(1px) brightness(1.12);
+    text-shadow: 0 0 18px rgba(212, 175, 114, 0.55);
   }
   100% {
     opacity: 1;
     transform: translateY(0) scale(1);
-    filter: blur(0);
+    filter: blur(0) brightness(1);
+    text-shadow: 0 2px 16px rgba(0, 0, 0, 0.65);
   }
 }
 
 .animate-cinematic {
-  animation: cinematicReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: cinematicReveal 1.15s cubic-bezier(0.22, 1, 0.36, 1) both;
 }
 
 .royal-gold-text {

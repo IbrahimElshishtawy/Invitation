@@ -72,5 +72,6 @@ export const weddingConfig = {
   media: {
     openingVideo: './assets/video/video1.mp4',
     backgroundVideo: './assets/video/video2.mp4',
+    backgroundMusic: './assets/audio/M1.mpeg',
   },
 };

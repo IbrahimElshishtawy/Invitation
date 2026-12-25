@@ -1,13 +1,14 @@
 import React, { useRef, useState } from 'react';
-import { Volume2, VolumeX } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 
 interface OpeningInvitationProps {
+  onUserInteract: () => void;
   onStartExit: () => void;
   onComplete: () => void;
 }
 
 export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
+  onUserInteract,
   onStartExit,
   onComplete,
 }) => {
@@ -16,7 +17,6 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
 
   const [hasStarted, setHasStarted] = useState(false);
   const [isExiting, setIsExiting] = useState(false);
-  const [isMuted, setIsMuted] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   const finishOpening = () => {
@@ -30,6 +30,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
   };
 
   const handleVideoClick = () => {
+    onUserInteract();
     if (hasStarted) return;
     setHasStarted(true);
 
@@ -39,27 +40,10 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
       return;
     }
 
-    video.muted = false;
-    setIsMuted(false);
-
-    const playPromise = video.play();
-    if (playPromise !== undefined) {
-      playPromise.catch(() => {
-        video.muted = true;
-        setIsMuted(true);
-        video.play().catch(() => {
-          setVideoError(true);
-        });
-      });
-    }
-  };
-
-  const toggleMute = (e: React.MouseEvent) => {
-    e.stopPropagation();
-    const video = videoRef.current;
-    if (!video) return;
-    video.muted = !video.muted;
-    setIsMuted(video.muted);
+    video.muted = true;
+    video.play().catch(() => {
+      setVideoError(true);
+    });
   };
 
   const handleSkip = (e: React.MouseEvent) => {
@@ -120,18 +104,9 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
         </div>
       )}
 
-      {/* Minimal Controls shown ONLY after clicking to play */}
+      {/* Minimal Skip Control shown ONLY after clicking to play */}
       {hasStarted && !videoError && !isExiting && (
-        <div className="fixed bottom-6 left-6 right-6 z-20 flex items-center justify-between">
-          <button
-            type="button"
-            onClick={toggleMute}
-            aria-label={isMuted ? 'تشغيل الصوت' : 'كتم الصوت'}
-            className="flex h-11 w-11 items-center justify-center rounded-full border border-antiqueGold/60 bg-black/45 text-antiqueGold backdrop-blur-md transition hover:bg-black/70"
-          >
-            {isMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
-          </button>
-
+        <div className="fixed bottom-6 left-6 z-20">
           <button
             type="button"
             onClick={handleSkip}

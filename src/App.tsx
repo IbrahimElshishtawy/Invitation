@@ -1,4 +1,4 @@
-import React, { useEffect, useState } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { ArrowUp, RotateCcw, Share2, Volume2, VolumeX, Check } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
 import { OpeningInvitation } from './components/OpeningInvitation';
@@ -23,9 +23,40 @@ export function App() {
   });
   const [showMainUnderneath, setShowMainUnderneath] = useState<boolean>(() => hasCompletedOpening);
 
-  const [bgMuted, setBgMuted] = useState(true);
+  const [musicMuted, setMusicMuted] = useState(false);
   const [showBackToTop, setShowBackToTop] = useState(false);
   const [copiedShare, setCopiedShare] = useState(false);
+  const musicRef = useRef<HTMLAudioElement | null>(null);
+
+  const ensureMusicPlaying = useCallback(() => {
+    const audio = musicRef.current;
+    if (!audio) return;
+    audio.volume = 0.75;
+    if (audio.paused && !musicMuted) {
+      audio.play().catch(() => {});
+    }
+  }, [musicMuted]);
+
+  useEffect(() => {
+    const audio = musicRef.current;
+    if (!audio) return;
+    audio.muted = musicMuted;
+    if (!musicMuted && audio.paused) {
+      audio.play().catch(() => {});
+    }
+  }, [musicMuted]);
+
+  useEffect(() => {
+    // Attempt immediate autoplay; if blocked by browser policy, start on first user gesture
+    ensureMusicPlaying();
+    const unlock = () => ensureMusicPlaying();
+    window.addEventListener('pointerdown', unlock, { once: true });
+    window.addEventListener('keydown', unlock, { once: true });
+    return () => {
+      window.removeEventListener('pointerdown', unlock);
+      window.removeEventListener('keydown', unlock);
+    };
+  }, [ensureMusicPlaying]);
 
   useEffect(() => {
     const onScroll = () => {
@@ -82,9 +113,19 @@ export function App() {
 
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-elegantBlack text-ivory">
+      {/* Persistent Site-Wide Wedding Soundtrack (M1.mpeg) */}
+      <audio
+        ref={musicRef}
+        src={weddingConfig.media.backgroundMusic}
+        loop
+        autoPlay
+        preload="auto"
+      />
+
       {/* Stage 1: Cinematic Opening Invitation */}
       {!hasCompletedOpening && (
         <OpeningInvitation
+          onUserInteract={ensureMusicPlaying}
           onStartExit={() => setShowMainUnderneath(true)}
           onComplete={handleOpeningComplete}
         />
@@ -93,7 +134,7 @@ export function App() {
       {/* Stage 2: Main Royal Wedding Experience (mounts seamlessly underneath during cross-fade) */}
       {(hasCompletedOpening || showMainUnderneath) && (
         <>
-          <BackgroundVideo isMuted={bgMuted} />
+          <BackgroundVideo isMuted={true} />
           <GoldParticles />
 
           <main className="relative z-20 animate-cinematic">
@@ -238,12 +279,12 @@ export function App() {
           <div className="fixed bottom-5 right-5 z-40 flex flex-col gap-2.5">
             <button
               type="button"
-              onClick={() => setBgMuted((prev) => !prev)}
-              aria-label={bgMuted ? 'تشغيل صوت الخلفية' : 'كتم صوت الخلفية'}
-              title={bgMuted ? 'تشغيل الصوت' : 'كتم الصوت'}
+              onClick={() => setMusicMuted((prev) => !prev)}
+              aria-label={musicMuted ? 'تشغيل الموسيقى' : 'كتم الموسيقى'}
+              title={musicMuted ? 'تشغيل الموسيقى' : 'كتم الموسيقى'}
               className="flex h-11 w-11 items-center justify-center rounded-full border border-antiqueGold/60 bg-elegantBlack/80 text-antiqueGold shadow-lg backdrop-blur-md transition hover:scale-105"
             >
-              {bgMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
+              {musicMuted ? <VolumeX className="h-5 w-5" /> : <Volume2 className="h-5 w-5" />}
             </button>
 
             <button
