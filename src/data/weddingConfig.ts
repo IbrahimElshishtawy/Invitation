@@ -49,7 +49,7 @@ export const weddingConfig = {
       dateDisplay: 'الأربعاء 30/12/2026',
       isoDate: '2026-12-30T19:00:00+02:00',
       timeDisplay: 'الساعة 7 مساءً',
-      venueName: 'قاعة أتلانتس الذهبية',
+      venueName: 'قاعة اطلنتس',
       address: 'طريق شركة النصر',
       googleMapsUrl: 'https://maps.app.goo.gl/bEGhU427qRNLMtFM8',
       embedMapUrl:
