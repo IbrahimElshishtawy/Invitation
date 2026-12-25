@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, RotateCcw, Share2, Volume2, VolumeX, Check } from 'lucide-react';
+import { ArrowUp, RotateCcw, Share2, Volume2, VolumeX, Check, Phone } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
 import { OpeningInvitation } from './components/OpeningInvitation';
 import { BackgroundVideo } from './components/BackgroundVideo';
@@ -268,7 +268,7 @@ export function App() {
             {/* 9. Final Wedding Message */}
             <footer
               id="final-message"
-              className="mx-auto w-full max-w-3xl px-4 pb-24 pt-12 text-center"
+              className="mx-auto w-full max-w-3xl px-4 pb-16 pt-12 text-center"
             >
               <RoyalGlassCard className="px-6 py-10 sm:px-10">
                 <GoldDivider className="mb-6" />
@@ -280,6 +280,24 @@ export function App() {
                 </p>
               </RoyalGlassCard>
             </footer>
+
+            {/* Developer Contact Bottom Bar */}
+            <div className="w-full border-t border-antiqueGold/30 bg-black/55 px-4 py-4 backdrop-blur-md">
+              <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-2 text-center sm:flex-row">
+                <p className="font-cairo text-xs font-medium text-ivory/85 sm:text-sm">
+                  تصميم وتطوير:{' '}
+                  <span className="font-bold text-antiqueGold">المهندس إبراهيم الششتاوي</span>
+                </p>
+                <a
+                  href="tel:01223070571"
+                  dir="ltr"
+                  className="inline-flex items-center gap-2 rounded-full border border-antiqueGold/45 bg-antiqueGold/10 px-4 py-1.5 font-cairo text-xs font-semibold text-antiqueGold transition hover:bg-antiqueGold/20 sm:text-sm"
+                >
+                  <Phone className="h-3.5 w-3.5" />
+                  <span>01223070571</span>
+                </a>
+              </div>
+            </div>
           </main>
 
           {/* Floating Interactive Controls */}
