@@ -4,11 +4,11 @@ import { resolve } from 'path'
 
 export default defineConfig({
   plugins: [react()],
-  base: '/happy-birthday/',
+  base: './',
   resolve: {
     alias: {
       '@': resolve(__dirname, './src'),
     },
   },
-  assetsInclude: ['**/*.mp3', '**/*.m4a', '**/*.wav', '**/*.ogg', '**/*.aac'],
+  assetsInclude: ['**/*.mp4', '**/*.webm', '**/*.mp3', '**/*.m4a', '**/*.wav', '**/*.ogg'],
 })
