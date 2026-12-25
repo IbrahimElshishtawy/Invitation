@@ -1,56 +1,76 @@
-export interface WeddingEvent {
-  id: string;
+export interface WeddingEventConfig {
+  id: 'henna' | 'wedding';
   title: string;
-  date: string;
-  isoDate: string;
-  venue: string;
-  time: string;
-  mapUrl: string;
+  subtitle: string;
+  dateDisplay: string;
+  isoDate: string; // Africa/Cairo (+02:00)
+  timeDisplay: string;
+  venueName: string;
+  address: string;
+  /**
+   * ضع رابط Google Maps الدقيق هنا قبل النشر النهائي.
+   * اتركه فارغاً "" إذا لم يتوفر الرابط الدقيق بعد (لن يتم اختراع إحداثيات).
+   */
+  googleMapsUrl: string;
+  /**
+   * رابط تضمين الخريطة اختياري (Google Maps Embed URL)
+   */
+  embedMapUrl: string;
 }
 
 export const weddingConfig = {
-  monogram: "N & A",
-  bismillah: "بسم الله الرحمن الرحيم",
-  quranVerse:
-    "﴿ وَمِنْ آيَاتِهِ أَنْ خَلَقَ لَكُم مِّنْ أَنفُسِكُمْ أَزْوَاجًا لِّتَسْكُنُوا إِلَيْهَا وَجَعَلَ بَيْنَكُم مَّوَدَّةً وَرَحْمَةً ﴾",
-  quranReference: "سورة الروم - آية ٢١",
+  monogram: 'N & A',
+  timezone: 'Africa/Cairo',
+  opening: {
+    badge: 'لديك دعوة زفاف خاصة',
+    cta: 'اضغط لفتح الدعوة',
+    skipLabel: 'تخطي',
+  },
   families: {
-    title: "أفراح عائلات الشيخ وأبوشعيشع",
-    invitationLine: "يتشرف كلٌ من",
-    groomFather: "الحاج / محمد الشيخ",
-    brideFather: "الحاج / ماهر شعيشع",
-    subLine: "بدعوة سيادتكم لحضور حفل زفاف نجليهما",
+    title: 'أفراح عائلات الشيخ وأبوشعيشع',
+    hosts: [
+      'الحاج / محمد الشيخ',
+      'الحاج / ماهر شعيشع',
+    ],
+    invitationText: 'يتشرفان بدعوة سيادتكم والعائلة الكريمة لحضور حفل زفاف نجليهما',
   },
+  /**
+   * ملاحظة: أسماء العروسين قابلة للتعديل بسهولة من هنا بعد التأكيد النهائي من صاحب الدعوة.
+   */
   couple: {
-    groom: "الأستاذ / أحمد",
-    bride: "الآنسة / N",
+    first: 'أحمد',
+    second: 'ماهر',
   },
-  weddingDateIso: "2027-01-01T19:00:00+02:00",
-  events: [
-    {
-      id: "henna",
-      title: "حفل الحناء",
-      date: "الأربعاء ٢٠٢٦/١٢/٣٠",
-      isoDate: "2026-12-30T19:00:00+02:00",
-      venue: "قاعة أطلس - طريق شركة النصر",
-      time: "7 مساءً",
-      mapUrl: "https://maps.google.com/?q=قاعة+أطلس+طريق+شركة+النصر",
-    },
-    {
-      id: "wedding",
-      title: "حفل الزفاف",
-      date: "الجمعة ٢٠٢٧/١/١",
-      isoDate: "2027-01-01T19:00:00+02:00",
-      venue: "قاعة جرين جولد - طريق المحلة طنطا",
-      time: "7 مساءً",
-      mapUrl: "https://maps.google.com/?q=قاعة+جرين+جولد+طريق+المحلة+طنطا",
-    },
-  ] as WeddingEvent[],
-  closingMessage:
-    "وبحضوركم تكتمل فرحتنا وسرورنا والعاقبة لديكم في المسرات",
+  events: {
+    henna: {
+      id: 'henna',
+      title: 'حفل الحناء',
+      subtitle: 'ليلة الحناء السعيدة',
+      dateDisplay: 'الأربعاء 30/12/2026',
+      isoDate: '2026-12-30T19:00:00+02:00',
+      timeDisplay: 'الساعة 7 مساءً',
+      venueName: 'قاعة أطلس',
+      address: 'طريق شركة النصر',
+      googleMapsUrl: '',
+      embedMapUrl: '',
+    } as WeddingEventConfig,
+    wedding: {
+      id: 'wedding',
+      title: 'حفل الزفاف',
+      subtitle: 'ليلة العمر السعيدة',
+      dateDisplay: 'الجمعة 1/1/2027',
+      isoDate: '2027-01-01T19:00:00+02:00',
+      timeDisplay: 'الساعة 7 مساءً',
+      venueName: 'قاعة جرين جولد',
+      address: 'طريق المحلة - طنطا',
+      googleMapsUrl: '',
+      embedMapUrl: '',
+    } as WeddingEventConfig,
+  },
+  rsvpTitle: 'يسعدنا معرفة مشاركتكم فرحتنا',
+  closingMessage: 'وبحضوركم تكتمل فرحتنا وسرورنا والعاقبة لديكم في المسرات',
   media: {
-    doorVideo: "./assets/video/door-open.mp4",
-    weddingMusic: "./assets/audio/wedding-music.mp3",
-    cardBgRoses: "./assets/images/card-bg-roses.png",
+    openingVideo: './assets/video/video1.mp4',
+    backgroundVideo: './assets/video/video2.mp4',
   },
 };
