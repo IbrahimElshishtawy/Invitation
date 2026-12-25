@@ -29,6 +29,7 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = React.memo(({ isM
       <video
         ref={videoRef}
         src={weddingConfig.media.backgroundVideo}
+        poster="./assets/video/video2-poster.jpg"
         autoPlay
         loop
         muted={isMuted}

@@ -74,6 +74,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
       <video
         ref={videoRef}
         src={weddingConfig.media.openingVideo}
+        poster="./assets/video/video1-poster.jpg"
         playsInline
         preload="auto"
         onEnded={finishOpening}
