@@ -15,6 +15,7 @@ export default {
         elegantBlack: '#17130F',
       },
       fontFamily: {
+        ruqaa: ['Aref Ruqaa', 'Amiri', 'serif'],
         amiri: ['Amiri', 'serif'],
         cairo: ['Cairo', 'sans-serif'],
         tajawal: ['Tajawal', 'sans-serif'],

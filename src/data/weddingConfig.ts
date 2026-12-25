@@ -39,7 +39,7 @@ export const weddingConfig = {
    */
   couple: {
     first: 'أحمد',
-    second: 'ماهر',
+    second: 'N',
   },
   events: {
     henna: {

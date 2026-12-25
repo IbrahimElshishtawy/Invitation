@@ -104,29 +104,48 @@ export function App() {
               className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center"
             >
               <RoyalGlassCard className="w-full max-w-2xl px-6 py-12 sm:px-12 sm:py-16">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/75 bg-gradient-to-b from-antiqueGold/25 to-royalGold/10 shadow-royal-gold">
+                <div
+                  className="animate-cinematic mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/75 bg-gradient-to-b from-antiqueGold/25 to-royalGold/10 shadow-royal-gold"
+                  style={{ animationDelay: '0.1s' }}
+                >
                   <span dir="ltr" className="font-amiri text-2xl font-bold text-antiqueGold">
                     {weddingConfig.monogram}
                   </span>
                 </div>
 
-                <p className="font-tajawal text-xs tracking-[0.22em] text-antiqueGold">
+                <p
+                  className="animate-cinematic font-tajawal text-xs font-semibold tracking-[0.26em] text-antiqueGold"
+                  style={{ animationDelay: '0.25s' }}
+                >
                   دعوة زفاف ملكية
                 </p>
 
-                <h1 className="mt-4 flex flex-wrap items-center justify-center gap-4 font-amiri text-5xl font-bold sm:text-6xl">
+                <h1
+                  className="animate-cinematic mt-5 flex flex-wrap items-center justify-center gap-5 font-ruqaa text-5xl font-bold leading-tight sm:text-7xl"
+                  style={{ animationDelay: '0.45s' }}
+                >
                   <span className="royal-gold-text">{weddingConfig.couple.first}</span>
-                  <span className="text-3xl text-antiqueGold/80">&amp;</span>
-                  <span className="royal-gold-text">{weddingConfig.couple.second}</span>
+                  <span className="font-amiri text-3xl text-antiqueGold/90 sm:text-4xl">&amp;</span>
+                  <span dir="ltr" className="royal-gold-text font-amiri tracking-wider">
+                    {weddingConfig.couple.second}
+                  </span>
                 </h1>
 
-                <GoldDivider className="my-6" />
+                <div className="animate-cinematic" style={{ animationDelay: '0.65s' }}>
+                  <GoldDivider className="my-7" />
+                </div>
 
-                <p className="font-amiri text-xl text-ivory/95 sm:text-2xl">
+                <p
+                  className="animate-cinematic font-ruqaa text-2xl text-ivory drop-shadow sm:text-3xl"
+                  style={{ animationDelay: '0.8s' }}
+                >
                   {weddingConfig.families.title}
                 </p>
 
-                <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
+                <div
+                  className="animate-cinematic mt-9 flex flex-wrap items-center justify-center gap-3"
+                  style={{ animationDelay: '1s' }}
+                >
                   <a
                     href="#invitation-details"
                     className="rounded-full bg-royalGold px-7 py-2.5 font-cairo text-sm font-bold text-elegantBlack transition hover:bg-antiqueGold"
