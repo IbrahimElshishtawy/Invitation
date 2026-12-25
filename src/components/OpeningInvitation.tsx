@@ -75,10 +75,10 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
         ref={videoRef}
         src={weddingConfig.media.openingVideo}
         playsInline
-        preload="metadata"
+        preload="auto"
         onEnded={finishOpening}
         onError={() => setVideoError(true)}
-        className="absolute inset-0 h-full w-full object-cover"
+        className="absolute inset-0 h-full w-full transform-gpu object-cover will-change-transform"
       />
 
       {/* Subtle bottom text hint only — no card or button covering the video */}

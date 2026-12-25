@@ -55,7 +55,10 @@
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
-  filter: drop-shadow(0 2px 14px rgba(212, 175, 114, 0.35));
+}
+
+.cinematic-text-shadow {
+  text-shadow: 0 2px 12px rgba(0, 0, 0, 0.75);
 }
 
 .gold-transparent-card {

@@ -67,7 +67,7 @@ export const RoyalGlassCard: React.FC<BaseSectionProps> = ({
             }
           : undefined
       }
-      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${
+      className={`cinematic-text-shadow relative text-ivory transition-all duration-700 ease-out ${revealClass} ${
         onClick ? 'cursor-pointer focus:outline-none' : ''
       } ${className}`}
     >
@@ -104,7 +104,7 @@ export const OrnamentalIvoryCard: React.FC<BaseSectionProps> = ({
             }
           : undefined
       }
-      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${
+      className={`cinematic-text-shadow relative text-ivory transition-all duration-700 ease-out ${revealClass} ${
         onClick ? 'cursor-pointer focus:outline-none' : ''
       } ${className}`}
     >
@@ -133,7 +133,7 @@ export const RoyalInteractiveCard: React.FC<RoyalInteractiveCardProps> = ({
   return (
     <div
       ref={ref}
-      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${className}`}
+      className={`cinematic-text-shadow relative text-ivory transition-all duration-700 ease-out ${revealClass} ${className}`}
     >
       <div className="mb-8 text-center">{header}</div>
       <div>{children}</div>

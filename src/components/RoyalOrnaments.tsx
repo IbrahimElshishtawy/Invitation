@@ -39,12 +39,12 @@ export const GoldDivider: React.FC<{ className?: string }> = ({ className = '' }
 export const GoldParticles: React.FC = () => {
   const particles = useMemo(
     () =>
-      Array.from({ length: 14 }, (_, i) => ({
+      Array.from({ length: 6 }, (_, i) => ({
         id: i,
-        left: `${(i * 7.2 + 3) % 96}%`,
-        size: 3 + (i % 3) * 2,
-        duration: 12 + (i % 5) * 3,
-        delay: -(i * 1.4),
+        left: `${(i * 16 + 8) % 94}%`,
+        size: 3 + (i % 2) * 2,
+        duration: 14 + (i % 3) * 4,
+        delay: -(i * 2.2),
       })),
     []
   );
@@ -54,14 +54,13 @@ export const GoldParticles: React.FC = () => {
       {particles.map((p) => (
         <span
           key={p.id}
-          className="absolute top-0 rounded-full bg-antiqueGold/60 animate-gold-float"
+          className="absolute top-0 rounded-full bg-antiqueGold/55 animate-gold-float will-change-transform"
           style={{
             left: p.left,
             width: `${p.size}px`,
             height: `${p.size}px`,
             animationDuration: `${p.duration}s`,
             animationDelay: `${p.delay}s`,
-            boxShadow: '0 0 8px rgba(212, 175, 114, 0.7)',
           }}
         />
       ))}

@@ -34,7 +34,7 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = React.memo(({ isM
         muted={isMuted}
         playsInline
         preload="auto"
-        className="h-full w-full object-cover"
+        className="h-full w-full transform-gpu object-cover will-change-transform"
       />
       {/* Balanced cinematic dark vignette so open frameless gold & ivory text pops cleanly */}
       <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75" />
