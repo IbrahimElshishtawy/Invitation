@@ -106,7 +106,7 @@ export function App() {
         ref={musicRef}
         src={weddingConfig.media.backgroundMusic}
         loop
-        preload="none"
+        preload="auto"
       />
 
       {/* Stage 1: Cinematic Opening Invitation */}
