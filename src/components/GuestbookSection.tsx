@@ -1,103 +1,51 @@
-import React, { useEffect, useRef, useState } from 'react';
-import { Send, CheckCircle2, AlertCircle, BookHeart } from 'lucide-react';
-import {
-  fetchGuestbookMessages,
-  GuestbookMessage,
-  isBackendConfigured,
-  sanitizeInput,
-  submitGuestbookMessage,
-} from '../services/weddingApi';
+import React, { useState } from 'react';
+import { Send, Sparkles, AlertCircle, BookHeart } from 'lucide-react';
+import { sanitizeInput } from '../services/weddingApi';
 import { RoyalInteractiveCard } from './cards/RoyalCardSystem';
+import { GoldDivider } from './RoyalOrnaments';
 
 const MAX_NAME_LEN = 60;
 const MAX_MSG_LEN = 400;
-const RATE_LIMIT_MS = 15000;
+
+interface SubmittedWish {
+  guestName: string;
+  message: string;
+}
 
 export const GuestbookSection: React.FC = () => {
   const [guestName, setGuestName] = useState('');
   const [message, setMessage] = useState('');
-  const [messages, setMessages] = useState<GuestbookMessage[]>([]);
-  const [loadingList, setLoadingList] = useState(false);
-  const [submitting, setSubmitting] = useState(false);
   const [error, setError] = useState<string | null>(null);
-  const [success, setSuccess] = useState<string | null>(null);
+  const [submittedWish, setSubmittedWish] = useState<SubmittedWish | null>(null);
 
-  const lastSubmitRef = useRef<number>(0);
-  const backendReady = isBackendConfigured();
-
-  useEffect(() => {
-    if (!backendReady) return;
-    let active = true;
-    setLoadingList(true);
-    fetchGuestbookMessages().then((res) => {
-      if (!active) return;
-      setLoadingList(false);
-      if (res.ok && res.data) {
-        setMessages(res.data);
-      }
-    });
-    return () => {
-      active = false;
-    };
-  }, [backendReady]);
-
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = (e: React.FormEvent) => {
     e.preventDefault();
     setError(null);
-    setSuccess(null);
 
     const cleanName = sanitizeInput(guestName);
     const cleanMsg = sanitizeInput(message);
 
     if (cleanName.length < 2) {
-      setError('يرجى كتابة اسم الضيف (حرفين على الأقل).');
+      setError('يرجى كتابة اسمك الكريم (حرفين على الأقل).');
       return;
     }
-    if (cleanName.length > MAX_NAME_LEN) {
-      setError(`الاسم يجب ألا يتجاوز ${MAX_NAME_LEN} حرفاً.`);
-      return;
-    }
-    if (cleanMsg.length < 5) {
-      setError('يرجى كتابة رسالة تهنئة لا تقل عن 5 أحرف.');
-      return;
-    }
-    if (cleanMsg.length > MAX_MSG_LEN) {
-      setError(`الرسالة يجب ألا تتجاوز ${MAX_MSG_LEN} حرفاً.`);
+    if (cleanMsg.length < 4) {
+      setError('يرجى كتابة تهنئة جميلة للعروسين.');
       return;
     }
 
-    const now = Date.now();
-    if (now - lastSubmitRef.current < RATE_LIMIT_MS) {
-      setError('يرجى الانتظار بضع ثوانٍ قبل إرسال تهنئة أخرى.');
-      return;
-    }
-
-    setSubmitting(true);
-    const res = await submitGuestbookMessage(cleanName, cleanMsg);
-    setSubmitting(false);
-
-    if (!res.ok) {
-      setError(res.error || 'تعذر حفظ التهنئة حالياً.');
-      return;
-    }
-
-    lastSubmitRef.current = now;
-    if (res.data) {
-      setMessages((prev) => [res.data!, ...prev]);
-    }
+    setSubmittedWish({ guestName: cleanName, message: cleanMsg });
     setGuestName('');
     setMessage('');
-    setSuccess('تم حفظ تهنئتك بنجاح، شكراً لمشاركتنا فرحتنا!');
   };
 
   return (
     <section id="guestbook" aria-label="دفتر رسائل التهنئة" className="mx-auto w-full max-w-3xl px-4 py-12">
       <RoyalInteractiveCard
-        variant="ivory"
         header={
           <>
             <BookHeart className="mx-auto h-7 w-7 text-antiqueGold" />
-            <h2 className="mt-2 font-amiri text-3xl font-bold text-ivory sm:text-4xl">
+            <h2 className="mt-2 font-amiri text-3xl font-normal text-ivory sm:text-4xl">
               دفتر رسائل التهنئة
             </h2>
             <p className="mt-1 font-cairo text-xs text-ivory/80 sm:text-sm">
@@ -106,117 +54,88 @@ export const GuestbookSection: React.FC = () => {
           </>
         }
       >
-
-        {!backendReady && (
-          <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-antiqueGold/45 bg-black/30 p-4 text-right font-tajawal text-xs text-ivory/90">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-antiqueGold" />
-            <span>
-              واجهة دفتر التهاني جاهزة ومتصلة بـ API، وتحتاج فقط لضبط متغير البيئة{' '}
-              <code className="font-semibold text-antiqueGold">VITE_API_BASE_URL</code> لربط الخادم
-              وحفظ الرسائل بشكل فعلي ودائم.
-            </span>
-          </div>
-        )}
-
-        <form onSubmit={handleSubmit} className="space-y-4 text-right" noValidate>
-          <div>
-            <label htmlFor="gb-name" className="mb-1.5 block font-cairo text-sm font-semibold text-antiqueGold">
-              اسم الضيف
-            </label>
-            <input
-              id="gb-name"
-              type="text"
-              maxLength={MAX_NAME_LEN}
-              value={guestName}
-              onChange={(e) => setGuestName(e.target.value)}
-              placeholder="اكتب اسمك الكريم"
-              className="w-full rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
-              required
+        {submittedWish ? (
+          <div className="animate-cinematic relative rounded-2xl border border-antiqueGold/70 bg-gradient-to-b from-antiqueGold/15 via-royalGold/10 to-black/35 px-6 py-9 text-center backdrop-blur-md sm:px-10">
+            <div
+              aria-hidden="true"
+              className="pointer-events-none absolute inset-2 rounded-xl border border-antiqueGold/35"
             />
-          </div>
-
-          <div>
-            <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="gb-msg" className="font-cairo text-sm font-semibold text-antiqueGold">
-                رسالة التهنئة
-              </label>
-              <span className="font-tajawal text-xs text-ivory/60">
-                {message.length}/{MAX_MSG_LEN}
-              </span>
-            </div>
-            <textarea
-              id="gb-msg"
-              rows={4}
-              maxLength={MAX_MSG_LEN}
-              value={message}
-              onChange={(e) => setMessage(e.target.value)}
-              placeholder="اكتب تهنئتك ودعواتك للعروسين..."
-              className="w-full resize-none rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
-              required
-            />
-          </div>
-
-          {error && (
-            <div role="alert" className="flex items-center gap-2 rounded-xl border border-antiqueGold/50 bg-black/45 px-4 py-3 font-cairo text-xs font-semibold text-antiqueGold">
-              <AlertCircle className="h-4 w-4 shrink-0" />
-              <span>{error}</span>
-            </div>
-          )}
-
-          {success && (
-            <div role="status" className="flex items-center gap-2 rounded-xl border border-antiqueGold/60 bg-antiqueGold/20 px-4 py-3 font-cairo text-xs font-semibold text-ivory">
-              <CheckCircle2 className="h-4 w-4 shrink-0 text-antiqueGold" />
-              <span>{success}</span>
-            </div>
-          )}
-
-          <button
-            type="submit"
-            disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royalGold to-antiqueGold px-6 py-3.5 font-cairo text-sm font-bold text-elegantBlack shadow-royal-gold transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
-          >
-            <Send className="h-4 w-4" />
-            <span>{submitting ? 'جاري إرسال التهنئة...' : 'أرسل تهنئتك للعروسين'}</span>
-          </button>
-        </form>
-
-        {/* Published Messages */}
-        {backendReady && (
-          <div className="mt-8 border-t border-royalGold/30 pt-6">
-            <h3 className="mb-4 text-right font-amiri text-xl font-bold text-burgundy">
-              أحدث التهاني
+            <Sparkles className="mx-auto h-7 w-7 text-antiqueGold" />
+            <p className="mt-3 font-tajawal text-xs tracking-[0.25em] text-antiqueGold">
+              شكراً من القلب
+            </p>
+            <h3 className="mt-2 font-amiri text-3xl font-normal royal-gold-text sm:text-4xl">
+              شكراً لك يا {submittedWish.guestName}
             </h3>
-            {loadingList ? (
-              <p className="text-center font-cairo text-xs text-elegantBlack/65">
-                جاري تحميل رسائل التهنئة...
-              </p>
-            ) : messages.length === 0 ? (
-              <p className="text-center font-cairo text-xs text-elegantBlack/65">
-                كن أول من يكتب تهنئة للعروسين.
-              </p>
-            ) : (
-              <div className="space-y-3">
-                {messages.map((item) => (
-                  <article
-                    key={item.id}
-                    className="rounded-2xl border border-royalGold/35 bg-white/80 p-4 text-right shadow-sm"
-                  >
-                    <div className="flex items-center justify-between">
-                      <span className="font-amiri text-lg font-bold text-burgundy">
-                        {item.guestName}
-                      </span>
-                      <span className="font-tajawal text-[11px] text-elegantBlack/55">
-                        {new Date(item.createdAt).toLocaleDateString('ar-EG')}
-                      </span>
-                    </div>
-                    <p className="mt-1.5 font-cairo text-sm leading-relaxed text-elegantBlack/90">
-                      {item.message}
-                    </p>
-                  </article>
-                ))}
+            <GoldDivider className="my-5" />
+            <p className="font-amiri text-xl leading-relaxed text-ivory sm:text-2xl">
+              « {submittedWish.message} »
+            </p>
+            <p className="mt-5 font-cairo text-sm text-antiqueGold/95">
+              كلماتك الرقيقة أسعدت قلوبنا، ودامت الأفراح في دياركم عامرة بالخير والمسرات
+            </p>
+            <button
+              type="button"
+              onClick={() => setSubmittedWish(null)}
+              className="mt-6 rounded-full border border-antiqueGold/60 bg-black/30 px-6 py-2 font-tajawal text-xs font-semibold text-antiqueGold transition hover:bg-antiqueGold/15"
+            >
+              إرسال تهنئة أخرى
+            </button>
+          </div>
+        ) : (
+          <form onSubmit={handleSubmit} className="space-y-4 text-right" noValidate>
+            <div>
+              <label htmlFor="gb-name" className="mb-1.5 block font-cairo text-sm font-semibold text-antiqueGold">
+                اسم الضيف
+              </label>
+              <input
+                id="gb-name"
+                type="text"
+                maxLength={MAX_NAME_LEN}
+                value={guestName}
+                onChange={(e) => setGuestName(e.target.value)}
+                placeholder="اكتب اسمك الكريم"
+                className="w-full rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
+                required
+              />
+            </div>
+
+            <div>
+              <div className="mb-1.5 flex items-center justify-between">
+                <label htmlFor="gb-msg" className="font-cairo text-sm font-semibold text-antiqueGold">
+                  رسالة التهنئة
+                </label>
+                <span className="font-tajawal text-xs text-ivory/60">
+                  {message.length}/{MAX_MSG_LEN}
+                </span>
+              </div>
+              <textarea
+                id="gb-msg"
+                rows={4}
+                maxLength={MAX_MSG_LEN}
+                value={message}
+                onChange={(e) => setMessage(e.target.value)}
+                placeholder="اكتب تهنئتك ودعواتك للعروسين..."
+                className="w-full resize-none rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
+                required
+              />
+            </div>
+
+            {error && (
+              <div role="alert" className="flex items-center gap-2 rounded-xl border border-antiqueGold/50 bg-black/45 px-4 py-3 font-cairo text-xs font-semibold text-antiqueGold">
+                <AlertCircle className="h-4 w-4 shrink-0" />
+                <span>{error}</span>
               </div>
             )}
-          </div>
+
+            <button
+              type="submit"
+              className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royalGold via-antiqueGold to-royalGold px-6 py-3.5 font-cairo text-sm font-bold text-elegantBlack shadow-royal-gold transition hover:brightness-105"
+            >
+              <Send className="h-4 w-4" />
+              <span>أرسل تهنئتك للعروسين</span>
+            </button>
+          </form>
         )}
       </RoyalInteractiveCard>
     </section>
