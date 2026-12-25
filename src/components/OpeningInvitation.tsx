@@ -11,17 +11,13 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
   const completedRef = useRef(false);
 
   const [hasStarted, setHasStarted] = useState(false);
-  const [isTransitioning, setIsTransitioning] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   const finishOpening = () => {
     if (completedRef.current) return;
     completedRef.current = true;
-    setIsTransitioning(true);
-    window.setTimeout(() => {
-      onComplete();
-    }, 600);
+    onComplete();
   };
 
   const handleVideoClick = () => {
@@ -137,17 +133,6 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
         </div>
       )}
 
-      {/* Cinematic Golden Transition Overlay */}
-      <div
-        aria-hidden="true"
-        className={`pointer-events-none fixed inset-0 z-50 transition-opacity duration-500 ${
-          isTransitioning ? 'opacity-100' : 'opacity-0'
-        }`}
-        style={{
-          background:
-            'radial-gradient(circle at center, #FFF2CC 0%, #D4AF72 55%, #17130F 100%)',
-        }}
-      />
     </section>
   );
 };
