@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Maximize2, X, Sparkles } from 'lucide-react';
 import { GalleryItemConfig, weddingConfig } from '../data/weddingConfig';
 import { EditorialCard } from './cards/RoyalCardSystem';
@@ -99,27 +98,18 @@ export const EditorialGallery: React.FC = () => {
       </div>
 
       {/* Full-Size Lightbox Modal */}
-      <AnimatePresence>
-        {selected && (
-          <motion.div
-            key="gallery-lightbox"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setSelected(null)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={selected.titleAr}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-elegantBlack/92 p-4 backdrop-blur-md"
+      {selected && (
+        <div
+          onClick={() => setSelected(null)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={selected.titleAr}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-elegantBlack/92 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-antiqueGold/60 bg-ivory p-3 shadow-2xl"
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              transition={{ duration: 0.25 }}
-              onClick={(e) => e.stopPropagation()}
-              className="relative w-full max-w-3xl overflow-hidden rounded-2xl border border-antiqueGold/60 bg-ivory p-3 shadow-2xl"
-            >
               <button
                 type="button"
                 onClick={() => setSelected(null)}
@@ -156,10 +146,9 @@ export const EditorialGallery: React.FC = () => {
                   {selected.subtitleEn}
                 </span>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+      )}
     </section>
   );
 };

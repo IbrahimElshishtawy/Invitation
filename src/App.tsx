@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { ArrowUp, RotateCcw, Share2, Volume2, VolumeX, Check } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
 import { OpeningInvitation } from './components/OpeningInvitation';
@@ -83,11 +82,9 @@ export function App() {
   return (
     <div className="relative min-h-screen w-full overflow-x-hidden bg-elegantBlack text-ivory">
       {/* Stage 1: Cinematic Opening Invitation */}
-      <AnimatePresence mode="wait">
-        {!hasCompletedOpening && (
-          <OpeningInvitation key="opening" onComplete={handleOpeningComplete} />
-        )}
-      </AnimatePresence>
+      {!hasCompletedOpening && (
+        <OpeningInvitation onComplete={handleOpeningComplete} />
+      )}
 
       {/* Stage 2: Main Royal Wedding Experience */}
       {hasCompletedOpening && (
@@ -102,12 +99,7 @@ export function App() {
               aria-label="الترحيب وأسماء العروسين"
               className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center"
             >
-              <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.9, ease: [0.22, 1, 0.36, 1] }}
-                className="royal-glass-dark w-full max-w-2xl rounded-3xl px-6 py-12 shadow-royal-card sm:px-12 sm:py-16"
-              >
+              <RoyalGlassCard className="w-full max-w-2xl px-6 py-12 sm:px-12 sm:py-16">
                 <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/70 bg-burgundy/50 shadow-royal-gold">
                   <span dir="ltr" className="font-amiri text-2xl font-bold text-antiqueGold">
                     {weddingConfig.monogram}
@@ -146,7 +138,7 @@ export function App() {
                     <span>إعادة مشاهدة الدعوة</span>
                   </button>
                 </div>
-              </motion.div>
+              </RoyalGlassCard>
             </section>
 
             {/* 2. Wedding Invitation Details */}

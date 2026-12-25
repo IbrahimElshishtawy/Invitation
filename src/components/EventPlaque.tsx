@@ -1,5 +1,4 @@
 import React, { useEffect, useState } from 'react';
-import { AnimatePresence, motion } from 'framer-motion';
 import { Calendar, Clock, MapPin, CalendarPlus, Info, X } from 'lucide-react';
 import { WeddingEventConfig } from '../data/weddingConfig';
 import { downloadEventIcs } from '../utils/calendar';
@@ -108,26 +107,18 @@ export const EventPlaque: React.FC<EventPlaqueProps> = ({ event, sectionId }) =>
       </OrnamentalIvoryCard>
 
       {/* Interactive Event Details Modal */}
-      <AnimatePresence>
-        {detailsOpen && (
-          <motion.div
-            key={`${event.id}-modal`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            onClick={() => setDetailsOpen(false)}
-            role="dialog"
-            aria-modal="true"
-            aria-label={`تفاصيل ${event.title}`}
-            className="fixed inset-0 z-50 flex items-center justify-center bg-elegantBlack/88 p-4 backdrop-blur-md"
+      {detailsOpen && (
+        <div
+          onClick={() => setDetailsOpen(false)}
+          role="dialog"
+          aria-modal="true"
+          aria-label={`تفاصيل ${event.title}`}
+          className="fixed inset-0 z-50 flex items-center justify-center bg-elegantBlack/88 p-4 backdrop-blur-md"
+        >
+          <div
+            onClick={(e) => e.stopPropagation()}
+            className="royal-ivory-card relative w-full max-w-lg rounded-2xl px-6 py-8 text-center text-elegantBlack sm:px-9"
           >
-            <motion.div
-              initial={{ scale: 0.94, opacity: 0 }}
-              animate={{ scale: 1, opacity: 1 }}
-              exit={{ scale: 0.94, opacity: 0 }}
-              onClick={(e) => e.stopPropagation()}
-              className="royal-ivory-card relative w-full max-w-lg rounded-2xl px-6 py-8 text-center text-elegantBlack sm:px-9"
-            >
               <button
                 type="button"
                 onClick={() => setDetailsOpen(false)}
@@ -191,10 +182,9 @@ export const EventPlaque: React.FC<EventPlaqueProps> = ({ event, sectionId }) =>
                   <span>حفظ في التقويم</span>
                 </button>
               </div>
-            </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+            </div>
+          </div>
+      )}
     </section>
   );
 };

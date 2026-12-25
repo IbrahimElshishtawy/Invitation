@@ -1,5 +1,4 @@
 import React, { useRef, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
 import { Sparkles, Volume2, VolumeX } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 import { CornerRoseOrnament } from './RoyalOrnaments';
@@ -23,7 +22,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
     setIsTransitioning(true);
     window.setTimeout(() => {
       onComplete();
-    }, 650);
+    }, 600);
   };
 
   const handleOpenClick = () => {
@@ -68,12 +67,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
   };
 
   return (
-    <motion.section
-      key="opening-invitation"
-      initial={{ opacity: 0 }}
-      animate={{ opacity: 1 }}
-      exit={{ opacity: 0 }}
-      transition={{ duration: 0.7 }}
+    <section
       aria-label="الدعوة الافتتاحية للزفاف"
       className="fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-elegantBlack"
     >
@@ -89,58 +83,51 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
       />
 
       {/* Pre-click Royal Full-Screen Overlay */}
-      <AnimatePresence>
-        {!hasStarted && (
-          <motion.div
-            key="pre-click-overlay"
-            role="button"
-            tabIndex={0}
-            aria-label={weddingConfig.opening.cta}
-            onClick={handleOpenClick}
-            onKeyDown={(e) => {
-              if (e.key === 'Enter' || e.key === ' ') {
-                e.preventDefault();
-                handleOpenClick();
-              }
-            }}
-            initial={{ opacity: 1 }}
-            exit={{ opacity: 0, scale: 1.04 }}
-            transition={{ duration: 0.65, ease: 'easeInOut' }}
-            className="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-elegantBlack/75 via-burgundy/55 to-elegantBlack/85 px-6 text-center backdrop-blur-[2px] focus:outline-none"
-          >
-            {/* Subtle Corner Floral Ornaments */}
-            <CornerRoseOrnament className="fixed right-2 top-2 h-24 w-24 sm:h-36 sm:w-36" />
-            <CornerRoseOrnament className="fixed left-2 top-2 h-24 w-24 -scale-x-100 sm:h-36 sm:w-36" />
-            <CornerRoseOrnament className="fixed bottom-2 right-2 h-24 w-24 -scale-y-100 sm:h-36 sm:w-36" />
-            <CornerRoseOrnament className="fixed bottom-2 left-2 h-24 w-24 -scale-x-100 -scale-y-100 sm:h-36 sm:w-36" />
+      {!hasStarted && (
+        <div
+          role="button"
+          tabIndex={0}
+          aria-label={weddingConfig.opening.cta}
+          onClick={handleOpenClick}
+          onKeyDown={(e) => {
+            if (e.key === 'Enter' || e.key === ' ') {
+              e.preventDefault();
+              handleOpenClick();
+            }
+          }}
+          className="absolute inset-0 z-10 flex cursor-pointer flex-col items-center justify-center bg-gradient-to-b from-elegantBlack/75 via-burgundy/55 to-elegantBlack/85 px-6 text-center backdrop-blur-[2px] transition-opacity duration-500 focus:outline-none"
+        >
+          <CornerRoseOrnament className="fixed right-2 top-2 h-24 w-24 sm:h-36 sm:w-36" />
+          <CornerRoseOrnament className="fixed left-2 top-2 h-24 w-24 -scale-x-100 sm:h-36 sm:w-36" />
+          <CornerRoseOrnament className="fixed bottom-2 right-2 h-24 w-24 -scale-y-100 sm:h-36 sm:w-36" />
+          <CornerRoseOrnament className="fixed bottom-2 left-2 h-24 w-24 -scale-x-100 -scale-y-100 sm:h-36 sm:w-36" />
 
-            <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border border-antiqueGold/55 bg-elegantBlack/70 px-8 py-10 shadow-royal-card backdrop-blur-md">
-              <p className="font-tajawal text-sm font-semibold tracking-widest text-antiqueGold">
-                {weddingConfig.opening.badge}
-              </p>
+          <div className="relative flex w-full max-w-md flex-col items-center rounded-3xl border border-antiqueGold/55 bg-elegantBlack/75 px-8 py-10 shadow-royal-card backdrop-blur-md">
+            <p className="font-tajawal text-sm font-semibold tracking-widest text-antiqueGold">
+              {weddingConfig.opening.badge}
+            </p>
 
-              <div className="my-4 flex h-24 w-24 items-center justify-center rounded-full border-2 border-antiqueGold/80 bg-burgundy/55 shadow-royal-gold">
-                <span dir="ltr" className="font-amiri text-3xl font-bold text-antiqueGold">
-                  {weddingConfig.monogram}
-                </span>
-              </div>
-
-              <h1 className="font-amiri text-3xl font-bold text-ivory sm:text-4xl">
-                {weddingConfig.families.title}
-              </h1>
-
-              <p className="mt-2 font-amiri text-xl text-antiqueGold">
-                {weddingConfig.couple.first} &amp; {weddingConfig.couple.second}
-              </p>
-
-              <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-antiqueGold bg-gradient-to-r from-royalGold via-antiqueGold to-royalGold px-8 py-3.5 font-cairo text-base font-bold text-elegantBlack shadow-royal-gold animate-pulse-royal transition-transform duration-300 hover:scale-105">
-                <Sparkles className="h-5 w-5" />
-                <span>{weddingConfig.opening.cta}</span>
-              </div>
+            <div className="my-4 flex h-24 w-24 items-center justify-center rounded-full border-2 border-antiqueGold/80 bg-burgundy/55 shadow-royal-gold">
+              <span dir="ltr" className="font-amiri text-3xl font-bold text-antiqueGold">
+                {weddingConfig.monogram}
+              </span>
             </div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+
+            <h1 className="font-amiri text-3xl font-bold text-ivory sm:text-4xl">
+              {weddingConfig.families.title}
+            </h1>
+
+            <p className="mt-2 font-amiri text-xl text-antiqueGold">
+              {weddingConfig.couple.first} &amp; {weddingConfig.couple.second}
+            </p>
+
+            <div className="mt-8 inline-flex items-center gap-2.5 rounded-full border border-antiqueGold bg-gradient-to-r from-royalGold via-antiqueGold to-royalGold px-8 py-3.5 font-cairo text-base font-bold text-elegantBlack shadow-royal-gold animate-pulse-royal transition-transform duration-300 hover:scale-105">
+              <Sparkles className="h-5 w-5" />
+              <span>{weddingConfig.opening.cta}</span>
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Error Fallback */}
       {videoError && (
@@ -179,22 +166,16 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
       )}
 
       {/* Cinematic Golden Transition Overlay */}
-      <AnimatePresence>
-        {isTransitioning && (
-          <motion.div
-            key="cinematic-transition"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-            transition={{ duration: 0.6 }}
-            className="pointer-events-none fixed inset-0 z-50"
-            style={{
-              background:
-                'radial-gradient(circle at center, #FFF9EC 0%, #D4AF72 55%, #17130F 100%)',
-            }}
-          />
-        )}
-      </AnimatePresence>
-    </motion.section>
+      <div
+        aria-hidden="true"
+        className={`pointer-events-none fixed inset-0 z-50 transition-opacity duration-500 ${
+          isTransitioning ? 'opacity-100' : 'opacity-0'
+        }`}
+        style={{
+          background:
+            'radial-gradient(circle at center, #FFF9EC 0%, #D4AF72 55%, #17130F 100%)',
+        }}
+      />
+    </section>
   );
 };
