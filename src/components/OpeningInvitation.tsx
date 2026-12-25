@@ -26,7 +26,16 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
     onStartExit();
     window.setTimeout(() => {
       onComplete();
-    }, 750);
+    }, 850);
+  };
+
+  const handleTimeUpdate = () => {
+    const video = videoRef.current;
+    if (!video || !video.duration || Number.isNaN(video.duration)) return;
+    // Start seamless cross-fade 0.85s before video1 ends so it never freezes on the last frame
+    if (video.duration - video.currentTime <= 0.85 && !completedRef.current) {
+      finishOpening();
+    }
   };
 
   const handleVideoClick = () => {
@@ -66,9 +75,9 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
           handleVideoClick();
         }
       }}
-      className={`fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-elegantBlack transition-all duration-700 ease-out ${
+      className={`fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-elegantBlack transition-all duration-[850ms] ease-in-out ${
         !hasStarted ? 'cursor-pointer' : ''
-      } ${isExiting ? 'pointer-events-none scale-105 opacity-0' : 'scale-100 opacity-100'}`}
+      } ${isExiting ? 'pointer-events-none scale-110 opacity-0' : 'scale-100 opacity-100'}`}
     >
       {/* Full-Screen Video 1 — Click anywhere directly on the video to start */}
       <video
@@ -77,6 +86,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
         poster="./assets/video/video1-poster.jpg"
         playsInline
         preload="auto"
+        onTimeUpdate={handleTimeUpdate}
         onEnded={finishOpening}
         onError={() => setVideoError(true)}
         className="absolute inset-0 h-full w-full transform-gpu object-cover will-change-transform"
