@@ -9,10 +9,13 @@
     direction: rtl;
     background-color: #17130f;
     color: #fff9ec;
+    overflow-x: clip;
+    overflow-y: auto;
   }
 
   body {
-    overflow-x: hidden;
+    overflow-x: clip;
+    overflow-y: auto;
     background-color: #17130f;
   }
 }

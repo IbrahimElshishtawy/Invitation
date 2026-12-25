@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, RotateCcw, Share2, Volume2, VolumeX, Check, Phone } from 'lucide-react';
+import { ArrowUp, ChevronDown, RotateCcw, Share2, Volume2, VolumeX, Check, Phone } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
 import { OpeningInvitation } from './components/OpeningInvitation';
 import { BackgroundVideo } from './components/BackgroundVideo';
@@ -100,7 +100,7 @@ export function App() {
   };
 
   return (
-    <div className="relative min-h-screen w-full overflow-x-hidden bg-elegantBlack text-ivory">
+    <div className="relative min-h-screen w-full overflow-x-clip bg-elegantBlack text-ivory">
       {/* Persistent Site-Wide Wedding Soundtrack (M1.mpeg) — starts when user opens invitation */}
       <audio
         ref={musicRef}
@@ -209,6 +209,17 @@ export function App() {
                     <span>إعادة مشاهدة الدعوة</span>
                   </button>
                 </div>
+
+                {/* Animated Scroll-Down Cue */}
+                <a
+                  href="#invitation-details"
+                  aria-label="اسحب للأسفل لعرض تفاصيل الدعوة"
+                  className="animate-cinematic mt-10 inline-flex flex-col items-center gap-1 text-antiqueGold/85 transition hover:text-antiqueGold"
+                  style={{ animationDelay: '1.2s' }}
+                >
+                  <span className="font-tajawal text-[11px] tracking-widest">اسحب للأسفل</span>
+                  <ChevronDown className="h-5 w-5 animate-bounce" />
+                </a>
               </RoyalGlassCard>
             </section>
 
