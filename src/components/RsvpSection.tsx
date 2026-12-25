@@ -2,7 +2,7 @@ import React, { useState } from 'react';
 import { CheckCircle2, XCircle, AlertCircle, Users } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 import { isBackendConfigured, sanitizeInput, submitRsvp } from '../services/weddingApi';
-import { GoldDivider } from './RoyalOrnaments';
+import { RoyalInteractiveCard } from './cards/RoyalCardSystem';
 
 export const RsvpSection: React.FC = () => {
   const [guestName, setGuestName] = useState('');
@@ -68,14 +68,17 @@ export const RsvpSection: React.FC = () => {
 
   return (
     <section id="rsvp" aria-label="تأكيد الحضور" className="mx-auto w-full max-w-3xl px-4 py-12">
-      <div className="royal-glass-dark rounded-3xl px-6 py-10 text-right shadow-royal-card sm:px-10 sm:py-12">
-        <div className="text-center">
-          <Users className="mx-auto h-7 w-7 text-antiqueGold" />
-          <h2 className="mt-2 font-amiri text-3xl font-bold text-ivory sm:text-4xl">
-            {weddingConfig.rsvpTitle}
-          </h2>
-          <GoldDivider className="my-5" />
-        </div>
+      <RoyalInteractiveCard
+        variant="dark"
+        header={
+          <>
+            <Users className="mx-auto h-7 w-7 text-antiqueGold" />
+            <h2 className="mt-2 font-amiri text-3xl font-bold text-ivory sm:text-4xl">
+              {weddingConfig.rsvpTitle}
+            </h2>
+          </>
+        }
+      >
 
         {!backendReady && (
           <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-antiqueGold/40 bg-elegantBlack/60 p-4 font-tajawal text-xs text-ivory/85">
@@ -208,7 +211,7 @@ export const RsvpSection: React.FC = () => {
             </div>
           </div>
         )}
-      </div>
+      </RoyalInteractiveCard>
     </section>
   );
 };

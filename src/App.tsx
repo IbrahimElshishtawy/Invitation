@@ -8,8 +8,10 @@ import { GoldDivider, GoldParticles } from './components/RoyalOrnaments';
 import { DualCountdown } from './components/DualCountdown';
 import { EventPlaque } from './components/EventPlaque';
 import { LocationsSection } from './components/LocationsSection';
+import { EditorialGallery } from './components/EditorialGallery';
 import { GuestbookSection } from './components/GuestbookSection';
 import { RsvpSection } from './components/RsvpSection';
+import { OrnamentalIvoryCard, RoyalGlassCard } from './components/cards/RoyalCardSystem';
 
 const OPENING_SESSION_KEY = 'royal_wedding_opening_completed';
 
@@ -153,7 +155,7 @@ export function App() {
               aria-label="أصحاب الدعوة"
               className="mx-auto w-full max-w-3xl px-4 py-12"
             >
-              <div className="royal-ivory-card rounded-3xl px-6 py-10 text-center text-elegantBlack sm:px-12 sm:py-12">
+              <OrnamentalIvoryCard className="px-6 py-10 text-center sm:px-12 sm:py-12">
                 <p className="font-tajawal text-xs font-bold tracking-widest text-royalGold">
                   دعوة كريمة
                 </p>
@@ -167,7 +169,7 @@ export function App() {
                   {weddingConfig.families.hosts.map((host) => (
                     <div
                       key={host}
-                      className="rounded-2xl border border-royalGold/40 bg-white px-5 py-4 font-amiri text-2xl font-bold text-elegantBlack shadow-sm"
+                      className="rounded-xl border border-royalGold/40 bg-white px-5 py-4 font-amiri text-2xl font-bold text-elegantBlack shadow-sm"
                     >
                       {host}
                     </div>
@@ -177,7 +179,7 @@ export function App() {
                 <p className="mx-auto mt-6 max-w-lg font-cairo text-base font-semibold leading-relaxed text-elegantBlack/90 sm:text-lg">
                   {weddingConfig.families.invitationText}
                 </p>
-              </div>
+              </OrnamentalIvoryCard>
             </section>
 
             {/* 3. Wedding Countdown */}
@@ -192,6 +194,9 @@ export function App() {
             {/* 6. Location & Directions */}
             <LocationsSection />
 
+            {/* Editorial Memories Gallery */}
+            <EditorialGallery />
+
             {/* 7. Guestbook */}
             <GuestbookSection />
 
@@ -203,15 +208,15 @@ export function App() {
               id="final-message"
               className="mx-auto w-full max-w-3xl px-4 pb-24 pt-12 text-center"
             >
-              <div className="royal-glass-dark rounded-3xl px-6 py-10 shadow-royal-card sm:px-10">
+              <RoyalGlassCard className="px-6 py-10 sm:px-10">
                 <GoldDivider className="mb-6" />
                 <p className="font-amiri text-2xl font-bold leading-relaxed text-antiqueGold sm:text-3xl">
                   {weddingConfig.closingMessage}
                 </p>
-                <p dir="ltr" className="mt-5 font-amiri text-lg tracking-widest text-ivory/75">
+                <p dir="ltr" className="mt-5 font-amiri text-lg tracking-widest text-ivory/80">
                   {weddingConfig.monogram}
                 </p>
-              </div>
+              </RoyalGlassCard>
             </footer>
           </main>
 

@@ -7,7 +7,7 @@ import {
   sanitizeInput,
   submitGuestbookMessage,
 } from '../services/weddingApi';
-import { CornerRoseOrnament, GoldDivider } from './RoyalOrnaments';
+import { RoyalInteractiveCard } from './cards/RoyalCardSystem';
 
 const MAX_NAME_LEN = 60;
 const MAX_MSG_LEN = 400;
@@ -92,20 +92,20 @@ export const GuestbookSection: React.FC = () => {
 
   return (
     <section id="guestbook" aria-label="دفتر رسائل التهنئة" className="mx-auto w-full max-w-3xl px-4 py-12">
-      <div className="royal-ivory-card relative overflow-hidden rounded-3xl px-6 py-10 text-elegantBlack sm:px-10 sm:py-12">
-        <CornerRoseOrnament className="absolute right-1 top-1 h-20 w-20" />
-        <CornerRoseOrnament className="absolute left-1 top-1 h-20 w-20 -scale-x-100" />
-
-        <div className="text-center">
-          <BookHeart className="mx-auto h-7 w-7 text-burgundy" />
-          <h2 className="mt-2 font-amiri text-3xl font-bold text-burgundy sm:text-4xl">
-            دفتر رسائل التهنئة
-          </h2>
-          <p className="mt-1 font-cairo text-sm text-elegantBlack/75">
-            اترك كلمة طيبة وذكرى جميلة للعروسين
-          </p>
-          <GoldDivider className="my-5" />
-        </div>
+      <RoyalInteractiveCard
+        variant="ivory"
+        header={
+          <>
+            <BookHeart className="mx-auto h-7 w-7 text-antiqueGold" />
+            <h2 className="mt-2 font-amiri text-3xl font-bold text-ivory sm:text-4xl">
+              دفتر رسائل التهنئة
+            </h2>
+            <p className="mt-1 font-cairo text-xs text-ivory/80 sm:text-sm">
+              اترك كلمة طيبة وذكرى جميلة للعروسين
+            </p>
+          </>
+        }
+      >
 
         {!backendReady && (
           <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-royalGold/50 bg-royalGold/10 p-4 text-right font-tajawal text-xs text-elegantBlack/85">
@@ -218,7 +218,7 @@ export const GuestbookSection: React.FC = () => {
             )}
           </div>
         )}
-      </div>
+      </RoyalInteractiveCard>
     </section>
   );
 };
