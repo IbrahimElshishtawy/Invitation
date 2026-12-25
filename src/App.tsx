@@ -180,14 +180,16 @@ export function App() {
 
                 <GoldDivider className="my-6" />
 
-                <div className="mx-auto grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
-                  {weddingConfig.families.hosts.map((host) => (
-                    <div
-                      key={host}
-                      className="rounded-xl border border-antiqueGold/40 bg-gradient-to-b from-antiqueGold/15 to-transparent px-5 py-4 font-amiri text-2xl font-bold text-ivory"
-                    >
-                      {host}
-                    </div>
+                <div className="mx-auto flex max-w-xl flex-col items-center justify-center gap-3 sm:flex-row sm:gap-8">
+                  {weddingConfig.families.hosts.map((host, idx) => (
+                    <React.Fragment key={host}>
+                      <p className="font-ruqaa text-3xl font-bold text-ivory sm:text-4xl">
+                        {host}
+                      </p>
+                      {idx === 0 && (
+                        <span className="hidden h-7 w-px bg-antiqueGold/55 sm:inline-block" />
+                      )}
+                    </React.Fragment>
                   ))}
                 </div>
 

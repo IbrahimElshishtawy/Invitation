@@ -1,6 +1,6 @@
 import React, { useEffect, useRef, useState } from 'react';
 
-interface BaseCardProps {
+interface BaseSectionProps {
   children: React.ReactNode;
   className?: string;
   onClick?: () => void;
@@ -34,15 +34,15 @@ function useCinematicReveal<T extends HTMLElement>() {
 
   const revealClass = visible
     ? 'translate-y-0 scale-100 opacity-100 blur-0'
-    : 'translate-y-7 scale-[0.98] opacity-0 blur-[4px]';
+    : 'translate-y-8 scale-[0.97] opacity-0 blur-[5px]';
 
   return { ref, revealClass };
 }
 
 /**
- * 1. Royal Glass Card — شفاف بتدرج ذهبي مع ظهور سينمائي
+ * Open Cinematic Container — عرض مفتوح بدون صناديق أو كروت فوق الفيديو
  */
-export const RoyalGlassCard: React.FC<BaseCardProps> = ({
+export const RoyalGlassCard: React.FC<BaseSectionProps> = ({
   children,
   className = '',
   onClick,
@@ -67,28 +67,19 @@ export const RoyalGlassCard: React.FC<BaseCardProps> = ({
             }
           : undefined
       }
-      className={`gold-transparent-card group relative overflow-hidden rounded-2xl text-ivory transition-all duration-700 ease-out hover:-translate-y-0.5 hover:border-antiqueGold/85 ${revealClass} ${
-        onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-antiqueGold' : ''
+      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${
+        onClick ? 'cursor-pointer focus:outline-none' : ''
       } ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[6px] rounded-[13px] border border-antiqueGold/25"
-      />
-      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
-      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
-
-      <div className="relative z-10">{children}</div>
+      {children}
     </div>
   );
 };
 
 /**
- * 2. Ornamental Card — للمواعيد وتفاصيل المناسبات (شفاف بتدرج ذهبي مع ظهور سينمائي)
+ * Open Ornamental Section — عرض مفتوح لتفاصيل المناسبات بدون كروت
  */
-export const OrnamentalIvoryCard: React.FC<BaseCardProps> = ({
+export const OrnamentalIvoryCard: React.FC<BaseSectionProps> = ({
   children,
   className = '',
   onClick,
@@ -113,21 +104,17 @@ export const OrnamentalIvoryCard: React.FC<BaseCardProps> = ({
             }
           : undefined
       }
-      className={`gold-transparent-card group relative overflow-hidden rounded-2xl text-ivory transition-all duration-700 ease-out hover:-translate-y-0.5 hover:border-antiqueGold/90 ${revealClass} ${
-        onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-antiqueGold' : ''
+      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${
+        onClick ? 'cursor-pointer focus:outline-none' : ''
       } ${className}`}
     >
-      <div
-        aria-hidden="true"
-        className="pointer-events-none absolute inset-[7px] rounded-[12px] border border-antiqueGold/35"
-      />
-      <div className="relative z-10">{children}</div>
+      {children}
     </article>
   );
 };
 
 /**
- * 3. Royal Interactive Card — للـ RSVP و Guestbook (شفاف بتدرج ذهبي مع ظهور سينمائي)
+ * Open Interactive Section — عرض مفتوح للـ RSVP و Guestbook بدون كروت
  */
 interface RoyalInteractiveCardProps {
   header: React.ReactNode;
@@ -146,12 +133,10 @@ export const RoyalInteractiveCard: React.FC<RoyalInteractiveCardProps> = ({
   return (
     <div
       ref={ref}
-      className={`gold-transparent-card overflow-hidden rounded-2xl text-ivory transition-all duration-700 ease-out ${revealClass} ${className}`}
+      className={`relative text-ivory drop-shadow-[0_4px_24px_rgba(0,0,0,0.85)] transition-all duration-700 ease-out ${revealClass} ${className}`}
     >
-      <div className="relative border-b border-antiqueGold/40 bg-gradient-to-r from-royalGold/25 via-antiqueGold/20 to-royalGold/25 px-6 py-7 text-center text-ivory sm:px-10">
-        {header}
-      </div>
-      <div className="px-6 py-8 sm:px-10 sm:py-10">{children}</div>
+      <div className="mb-8 text-center">{header}</div>
+      <div>{children}</div>
     </div>
   );
 };

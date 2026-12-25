@@ -57,16 +57,13 @@ const SingleCountdownCard: React.FC<{ event: WeddingEventConfig }> = ({ event })
           تمت هذه المناسبة السعيدة بحمد الله — نسأل الله لهما دوام السعادة
         </div>
       ) : (
-        <div className="mt-6 grid grid-cols-4 gap-2.5 sm:gap-3">
+        <div className="mt-6 flex items-center justify-center gap-5 sm:gap-8">
           {units.map((u) => (
-            <div
-              key={u.label}
-              className="flex flex-col items-center justify-center rounded-xl border border-antiqueGold/35 bg-elegantBlack/70 py-3.5"
-            >
-              <span className="font-amiri text-2xl font-bold leading-none text-antiqueGold sm:text-3xl">
+            <div key={u.label} className="flex flex-col items-center justify-center">
+              <span className="font-amiri text-3xl font-bold leading-none text-antiqueGold sm:text-4xl">
                 {String(u.value).padStart(2, '0')}
               </span>
-              <span className="mt-1.5 font-tajawal text-[11px] text-ivory/85">{u.label}</span>
+              <span className="mt-1.5 font-tajawal text-xs text-ivory/85">{u.label}</span>
             </div>
           ))}
         </div>

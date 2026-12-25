@@ -45,26 +45,26 @@ export const EventPlaque: React.FC<EventPlaqueProps> = ({ event, sectionId }) =>
 
         <GoldDivider className="my-6" />
 
-        <div className="mx-auto grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
-          <div className="flex flex-col items-center justify-center rounded-xl border border-antiqueGold/40 bg-gradient-to-b from-antiqueGold/15 to-transparent px-5 py-4">
+        <div className="mx-auto flex max-w-xl flex-wrap items-center justify-center gap-6 py-2 sm:gap-10">
+          <div className="flex items-center gap-2.5">
             <Calendar className="h-5 w-5 text-antiqueGold" />
-            <span className="mt-2 font-tajawal text-xs font-semibold text-ivory/70">التاريخ</span>
-            <span className="mt-1 font-cairo text-lg font-bold text-ivory">
+            <span className="font-cairo text-xl font-bold text-ivory">
               {event.dateDisplay}
             </span>
           </div>
 
-          <div className="flex flex-col items-center justify-center rounded-xl border border-antiqueGold/40 bg-gradient-to-b from-antiqueGold/15 to-transparent px-5 py-4">
+          <span className="hidden h-6 w-px bg-antiqueGold/50 sm:inline-block" />
+
+          <div className="flex items-center gap-2.5">
             <Clock className="h-5 w-5 text-antiqueGold" />
-            <span className="mt-2 font-tajawal text-xs font-semibold text-ivory/70">الموعد</span>
-            <span className="mt-1 font-cairo text-lg font-bold text-ivory">
+            <span className="font-cairo text-xl font-bold text-ivory">
               {event.timeDisplay}
             </span>
           </div>
         </div>
 
-        <div className="mx-auto mt-4 max-w-xl rounded-xl border border-antiqueGold/45 bg-gradient-to-b from-antiqueGold/15 to-transparent px-6 py-5">
-          <div className="flex items-center justify-center gap-2 font-amiri text-2xl font-bold text-antiqueGold">
+        <div className="mx-auto mt-4 max-w-xl py-2">
+          <div className="flex items-center justify-center gap-2 font-ruqaa text-3xl font-bold text-antiqueGold">
             <MapPin className="h-5 w-5 shrink-0 text-antiqueGold" />
             <span>{event.venueName}</span>
           </div>

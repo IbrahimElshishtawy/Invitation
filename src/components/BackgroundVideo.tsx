@@ -36,8 +36,8 @@ export const BackgroundVideo: React.FC<BackgroundVideoProps> = React.memo(({ isM
         preload="auto"
         className="h-full w-full object-cover"
       />
-      {/* Soft dark-gold overlay for crisp text legibility */}
-      <div className="absolute inset-0 bg-gradient-to-b from-black/55 via-black/40 to-black/65" />
+      {/* Balanced cinematic dark vignette so open frameless gold & ivory text pops cleanly */}
+      <div className="absolute inset-0 bg-gradient-to-b from-black/60 via-black/45 to-black/75" />
     </div>
   );
 });
