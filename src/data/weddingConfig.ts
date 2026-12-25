@@ -49,10 +49,11 @@ export const weddingConfig = {
       dateDisplay: 'الأربعاء 30/12/2026',
       isoDate: '2026-12-30T19:00:00+02:00',
       timeDisplay: 'الساعة 7 مساءً',
-      venueName: 'قاعة أتلانتس',
+      venueName: 'قاعة أتلانتس الذهبية',
       address: 'طريق شركة النصر',
       googleMapsUrl: 'https://maps.app.goo.gl/bEGhU427qRNLMtFM8',
-      embedMapUrl: '',
+      embedMapUrl:
+        'https://maps.google.com/maps?q=%D9%82%D8%A7%D8%B9%D8%A9+%D8%A7%D8%B7%D9%84%D9%86%D8%AA%D8%B3+%D8%A7%D9%84%D8%B0%D9%87%D8%A8%D9%8A%D8%A9+%D8%A7%D9%84%D9%85%D8%AD%D9%84%D8%A9+%D8%A7%D9%84%D9%83%D8%A8%D8%B1%D9%89&t=&z=16&ie=UTF8&iwloc=&output=embed',
     } as WeddingEventConfig,
     wedding: {
       id: 'wedding',
@@ -64,7 +65,8 @@ export const weddingConfig = {
       venueName: 'قاعة جرين جولد',
       address: 'طريق المحلة - طنطا',
       googleMapsUrl: 'https://maps.app.goo.gl/YYfVLy1b4qptKUra8',
-      embedMapUrl: '',
+      embedMapUrl:
+        'https://maps.google.com/maps?q=30.9269524,31.1300664&t=&z=16&ie=UTF8&iwloc=&output=embed',
     } as WeddingEventConfig,
   },
   rsvpTitle: 'يسعدنا معرفة مشاركتكم فرحتنا',

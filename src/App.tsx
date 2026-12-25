@@ -133,12 +133,32 @@ export function App() {
             >
               <RoyalGlassCard className="w-full max-w-2xl px-6 py-10 sm:px-12 sm:py-14">
                 <div
-                  className="animate-cinematic mx-auto mb-5 flex h-16 w-16 items-center justify-center rounded-full border border-antiqueGold/60 bg-antiqueGold/10 backdrop-blur-sm"
+                  className="animate-cinematic relative mx-auto mb-6 flex h-32 w-32 items-center justify-center rounded-full border border-antiqueGold/70 bg-gradient-to-b from-antiqueGold/15 to-transparent shadow-[0_0_40px_rgba(212,175,114,0.22)] backdrop-blur-sm sm:h-36 sm:w-36"
                   style={{ animationDelay: '0.1s' }}
                 >
-                  <span dir="ltr" className="font-amiri text-lg font-normal tracking-[0.18em] text-antiqueGold">
-                    {weddingConfig.monogram}
-                  </span>
+                  {/* Inner concentric filigree ring */}
+                  <div
+                    aria-hidden="true"
+                    className="pointer-events-none absolute inset-2 rounded-full border border-antiqueGold/40"
+                  />
+                  <div
+                    dir="ltr"
+                    className="flex items-baseline justify-center gap-1.5 whitespace-nowrap"
+                    style={{ fontFamily: "'Cormorant Garamond', Georgia, serif" }}
+                  >
+                    <span className="royal-gold-text text-4xl font-semibold tracking-wider sm:text-5xl">
+                      N
+                    </span>
+                    <span
+                      className="text-2xl text-antiqueGold/90 sm:text-3xl"
+                      style={{ fontFamily: "'Great Vibes', cursive" }}
+                    >
+                      &amp;
+                    </span>
+                    <span className="royal-gold-text text-4xl font-semibold tracking-wider sm:text-5xl">
+                      A
+                    </span>
+                  </div>
                 </div>
 
                 <p
