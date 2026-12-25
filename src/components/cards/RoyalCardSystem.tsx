@@ -1,5 +1,4 @@
 import React from 'react';
-import { CornerRoseOrnament } from '../RoyalOrnaments';
 
 interface BaseCardProps {
   children: React.ReactNode;
@@ -9,7 +8,7 @@ interface BaseCardProps {
 }
 
 /**
- * 1. Royal Glass Card — للمعلومات التي تظهر فوق فيديو الخلفية
+ * 1. Royal Glass Card — شفاف بتدرج ذهبي
  */
 export const RoyalGlassCard: React.FC<BaseCardProps> = ({
   children,
@@ -33,18 +32,18 @@ export const RoyalGlassCard: React.FC<BaseCardProps> = ({
             }
           : undefined
       }
-      className={`group relative overflow-hidden rounded-2xl border border-antiqueGold/45 bg-[#120C0A]/84 text-ivory shadow-[0_24px_60px_rgba(0,0,0,0.58)] backdrop-blur-xl transition-all duration-300 hover:-translate-y-0.5 hover:border-antiqueGold/75 ${
+      className={`gold-transparent-card group relative overflow-hidden rounded-2xl text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:border-antiqueGold/85 ${
         onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-antiqueGold' : ''
       } ${className}`}
     >
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-[6px] rounded-[13px] border border-antiqueGold/20 transition-colors duration-300 group-hover:border-antiqueGold/35"
+        className="pointer-events-none absolute inset-[6px] rounded-[13px] border border-antiqueGold/25"
       />
-      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/75" />
-      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/75" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/75" />
-      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/75" />
+      <span aria-hidden="true" className="pointer-events-none absolute right-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
+      <span aria-hidden="true" className="pointer-events-none absolute left-3 top-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 right-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
+      <span aria-hidden="true" className="pointer-events-none absolute bottom-3 left-3 h-1.5 w-1.5 rotate-45 bg-antiqueGold/80" />
 
       <div className="relative z-10">{children}</div>
     </div>
@@ -52,7 +51,7 @@ export const RoyalGlassCard: React.FC<BaseCardProps> = ({
 };
 
 /**
- * 2. Ornamental Ivory Card — للمواعيد وتفاصيل المناسبات
+ * 2. Ornamental Card — للمواعيد وتفاصيل المناسبات (شفاف بتدرج ذهبي فقط)
  */
 export const OrnamentalIvoryCard: React.FC<BaseCardProps> = ({
   children,
@@ -76,22 +75,21 @@ export const OrnamentalIvoryCard: React.FC<BaseCardProps> = ({
             }
           : undefined
       }
-      className={`royal-ivory-card group relative overflow-hidden rounded-2xl text-elegantBlack transition-all duration-300 hover:-translate-y-0.5 hover:shadow-[0_28px_70px_rgba(0,0,0,0.62)] ${
-        onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-royalGold' : ''
+      className={`gold-transparent-card group relative overflow-hidden rounded-2xl text-ivory transition-all duration-300 hover:-translate-y-0.5 hover:border-antiqueGold/90 ${
+        onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-antiqueGold' : ''
       } ${className}`}
     >
-      <CornerRoseOrnament className="absolute right-0.5 top-0.5 h-20 w-20 opacity-90 sm:h-24 sm:w-24" />
-      <CornerRoseOrnament className="absolute left-0.5 top-0.5 h-20 w-20 -scale-x-100 opacity-90 sm:h-24 sm:w-24" />
-      <CornerRoseOrnament className="absolute bottom-0.5 right-0.5 h-16 w-16 -scale-y-100 opacity-75 sm:h-20 sm:w-20" />
-      <CornerRoseOrnament className="absolute bottom-0.5 left-0.5 h-16 w-16 -scale-x-100 -scale-y-100 opacity-75 sm:h-20 sm:w-20" />
-
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-[7px] rounded-[12px] border border-antiqueGold/35"
+      />
       <div className="relative z-10">{children}</div>
     </article>
   );
 };
 
 /**
- * 3. Editorial Card — لمعرض الصور والذكريات
+ * 3. Editorial Card — لمعرض الصور والذكريات (شفاف بتدرج ذهبي)
  */
 export const EditorialCard: React.FC<BaseCardProps> = ({
   children,
@@ -115,7 +113,7 @@ export const EditorialCard: React.FC<BaseCardProps> = ({
             }
           : undefined
       }
-      className={`group relative overflow-hidden rounded-xl border border-antiqueGold/45 bg-ivory/95 p-3 text-elegantBlack shadow-[0_20px_50px_rgba(0,0,0,0.5)] transition-all duration-300 hover:-translate-y-1 hover:border-royalGold ${
+      className={`gold-transparent-card group relative overflow-hidden rounded-xl p-3 text-ivory transition-all duration-300 hover:-translate-y-1 hover:border-antiqueGold/90 ${
         onClick ? 'cursor-pointer focus:outline-none focus:ring-2 focus:ring-antiqueGold' : ''
       } ${className}`}
     >
@@ -125,7 +123,7 @@ export const EditorialCard: React.FC<BaseCardProps> = ({
 };
 
 /**
- * 4. Royal Interactive Card — للـ RSVP و Guestbook
+ * 4. Royal Interactive Card — للـ RSVP و Guestbook (شفاف بتدرج ذهبي)
  */
 interface RoyalInteractiveCardProps {
   header: React.ReactNode;
@@ -137,25 +135,13 @@ interface RoyalInteractiveCardProps {
 export const RoyalInteractiveCard: React.FC<RoyalInteractiveCardProps> = ({
   header,
   children,
-  variant = 'ivory',
   className = '',
 }) => {
-  const isIvory = variant === 'ivory';
-
   return (
-    <div
-      className={`overflow-hidden rounded-2xl border border-antiqueGold/55 shadow-[0_26px_65px_rgba(0,0,0,0.58)] transition-all duration-300 ${
-        isIvory ? 'bg-[#FFFBF2] text-elegantBlack' : 'bg-[#140E0C]/92 text-ivory backdrop-blur-xl'
-      } ${className}`}
-    >
-      <div className="relative border-b border-antiqueGold/45 bg-gradient-to-l from-burgundy via-[#4E0F15] to-burgundy px-6 py-7 text-center text-ivory sm:px-10">
-        <div
-          aria-hidden="true"
-          className="pointer-events-none absolute inset-x-6 bottom-1.5 h-px bg-gradient-to-r from-transparent via-antiqueGold/60 to-transparent"
-        />
+    <div className={`gold-transparent-card overflow-hidden rounded-2xl text-ivory ${className}`}>
+      <div className="relative border-b border-antiqueGold/40 bg-gradient-to-r from-royalGold/25 via-antiqueGold/20 to-royalGold/25 px-6 py-7 text-center text-ivory sm:px-10">
         {header}
       </div>
-
       <div className="px-6 py-8 sm:px-10 sm:py-10">{children}</div>
     </div>
   );

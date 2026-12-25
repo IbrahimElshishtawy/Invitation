@@ -108,11 +108,11 @@ export const GuestbookSection: React.FC = () => {
       >
 
         {!backendReady && (
-          <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-royalGold/50 bg-royalGold/10 p-4 text-right font-tajawal text-xs text-elegantBlack/85">
-            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-burgundy" />
+          <div className="mb-6 flex items-start gap-2.5 rounded-2xl border border-antiqueGold/45 bg-black/30 p-4 text-right font-tajawal text-xs text-ivory/90">
+            <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-antiqueGold" />
             <span>
               واجهة دفتر التهاني جاهزة ومتصلة بـ API، وتحتاج فقط لضبط متغير البيئة{' '}
-              <code className="font-semibold text-burgundy">VITE_API_BASE_URL</code> لربط الخادم
+              <code className="font-semibold text-antiqueGold">VITE_API_BASE_URL</code> لربط الخادم
               وحفظ الرسائل بشكل فعلي ودائم.
             </span>
           </div>
@@ -120,7 +120,7 @@ export const GuestbookSection: React.FC = () => {
 
         <form onSubmit={handleSubmit} className="space-y-4 text-right" noValidate>
           <div>
-            <label htmlFor="gb-name" className="mb-1.5 block font-cairo text-sm font-semibold text-burgundy">
+            <label htmlFor="gb-name" className="mb-1.5 block font-cairo text-sm font-semibold text-antiqueGold">
               اسم الضيف
             </label>
             <input
@@ -130,17 +130,17 @@ export const GuestbookSection: React.FC = () => {
               value={guestName}
               onChange={(e) => setGuestName(e.target.value)}
               placeholder="اكتب اسمك الكريم"
-              className="w-full rounded-xl border border-royalGold/45 bg-white/85 px-4 py-3 font-cairo text-sm text-elegantBlack outline-none transition focus:border-burgundy focus:ring-2 focus:ring-royalGold/30"
+              className="w-full rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
               required
             />
           </div>
 
           <div>
             <div className="mb-1.5 flex items-center justify-between">
-              <label htmlFor="gb-msg" className="font-cairo text-sm font-semibold text-burgundy">
+              <label htmlFor="gb-msg" className="font-cairo text-sm font-semibold text-antiqueGold">
                 رسالة التهنئة
               </label>
-              <span className="font-tajawal text-xs text-elegantBlack/55">
+              <span className="font-tajawal text-xs text-ivory/60">
                 {message.length}/{MAX_MSG_LEN}
               </span>
             </div>
@@ -151,21 +151,21 @@ export const GuestbookSection: React.FC = () => {
               value={message}
               onChange={(e) => setMessage(e.target.value)}
               placeholder="اكتب تهنئتك ودعواتك للعروسين..."
-              className="w-full resize-none rounded-xl border border-royalGold/45 bg-white/85 px-4 py-3 font-cairo text-sm text-elegantBlack outline-none transition focus:border-burgundy focus:ring-2 focus:ring-royalGold/30"
+              className="w-full resize-none rounded-xl border border-antiqueGold/45 bg-black/35 px-4 py-3 font-cairo text-sm text-ivory placeholder:text-ivory/45 outline-none transition focus:border-antiqueGold"
               required
             />
           </div>
 
           {error && (
-            <div role="alert" className="flex items-center gap-2 rounded-xl bg-deepRed/10 px-4 py-3 font-cairo text-xs font-semibold text-deepRed">
+            <div role="alert" className="flex items-center gap-2 rounded-xl border border-antiqueGold/50 bg-black/45 px-4 py-3 font-cairo text-xs font-semibold text-antiqueGold">
               <AlertCircle className="h-4 w-4 shrink-0" />
               <span>{error}</span>
             </div>
           )}
 
           {success && (
-            <div role="status" className="flex items-center gap-2 rounded-xl bg-emerald-900/10 px-4 py-3 font-cairo text-xs font-semibold text-emerald-900">
-              <CheckCircle2 className="h-4 w-4 shrink-0" />
+            <div role="status" className="flex items-center gap-2 rounded-xl border border-antiqueGold/60 bg-antiqueGold/20 px-4 py-3 font-cairo text-xs font-semibold text-ivory">
+              <CheckCircle2 className="h-4 w-4 shrink-0 text-antiqueGold" />
               <span>{success}</span>
             </div>
           )}
@@ -173,7 +173,7 @@ export const GuestbookSection: React.FC = () => {
           <button
             type="submit"
             disabled={submitting}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-burgundy px-6 py-3.5 font-cairo text-sm font-bold text-ivory shadow-md transition hover:bg-deepRed disabled:cursor-not-allowed disabled:opacity-60"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-royalGold to-antiqueGold px-6 py-3.5 font-cairo text-sm font-bold text-elegantBlack shadow-royal-gold transition hover:opacity-95 disabled:cursor-not-allowed disabled:opacity-60"
           >
             <Send className="h-4 w-4" />
             <span>{submitting ? 'جاري إرسال التهنئة...' : 'أرسل تهنئتك للعروسين'}</span>

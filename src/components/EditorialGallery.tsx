@@ -67,8 +67,8 @@ export const EditorialGallery: React.FC = () => {
                       className="h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
                     />
                   ) : (
-                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-burgundy via-[#331115] to-elegantBlack p-6 text-center text-ivory">
-                      <Sparkles className="h-7 w-7 text-antiqueGold/80" />
+                    <div className="flex h-full w-full flex-col items-center justify-center bg-gradient-to-br from-royalGold/25 via-black/60 to-elegantBlack p-6 text-center text-ivory">
+                      <Sparkles className="h-7 w-7 text-antiqueGold/90" />
                       <span dir="ltr" className="mt-3 font-amiri text-2xl font-bold text-antiqueGold">
                         {weddingConfig.monogram}
                       </span>
@@ -84,10 +84,10 @@ export const EditorialGallery: React.FC = () => {
                 </div>
 
                 <figcaption className="flex items-baseline justify-between px-1 pb-1 pt-3.5">
-                  <span className="font-amiri text-xl font-bold text-burgundy">
+                  <span className="font-amiri text-xl font-bold text-ivory">
                     {item.titleAr}
                   </span>
-                  <span dir="ltr" className="font-amiri text-xs tracking-widest text-royalGold">
+                  <span dir="ltr" className="font-amiri text-xs tracking-widest text-antiqueGold">
                     {item.subtitleEn}
                   </span>
                 </figcaption>

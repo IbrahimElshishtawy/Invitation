@@ -20,7 +20,7 @@ const LocationCard: React.FC<{ event: WeddingEventConfig }> = ({ event }) => {
       className="flex flex-col justify-between p-6 text-right sm:p-7"
     >
       <div>
-        <span className="inline-block rounded-full border border-antiqueGold/45 bg-burgundy/60 px-3.5 py-1 font-tajawal text-xs font-semibold text-antiqueGold">
+        <span className="inline-block rounded-full border border-antiqueGold/50 bg-antiqueGold/15 px-3.5 py-1 font-tajawal text-xs font-semibold text-antiqueGold">
           {event.title}
         </span>
 

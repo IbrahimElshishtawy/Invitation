@@ -100,7 +100,7 @@ export function App() {
               className="flex min-h-screen flex-col items-center justify-center px-4 py-16 text-center"
             >
               <RoyalGlassCard className="w-full max-w-2xl px-6 py-12 sm:px-12 sm:py-16">
-                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/70 bg-burgundy/50 shadow-royal-gold">
+                <div className="mx-auto mb-5 flex h-20 w-20 items-center justify-center rounded-full border border-antiqueGold/75 bg-gradient-to-b from-antiqueGold/25 to-royalGold/10 shadow-royal-gold">
                   <span dir="ltr" className="font-amiri text-2xl font-bold text-antiqueGold">
                     {weddingConfig.monogram}
                   </span>
@@ -148,10 +148,10 @@ export function App() {
               className="mx-auto w-full max-w-3xl px-4 py-12"
             >
               <OrnamentalIvoryCard className="px-6 py-10 text-center sm:px-12 sm:py-12">
-                <p className="font-tajawal text-xs font-bold tracking-widest text-royalGold">
+                <p className="font-tajawal text-xs font-bold tracking-widest text-antiqueGold">
                   دعوة كريمة
                 </p>
-                <h2 className="mt-2 font-amiri text-3xl font-bold text-burgundy sm:text-4xl">
+                <h2 className="mt-2 font-amiri text-3xl font-bold royal-gold-text sm:text-4xl">
                   {weddingConfig.families.title}
                 </h2>
 
@@ -161,14 +161,14 @@ export function App() {
                   {weddingConfig.families.hosts.map((host) => (
                     <div
                       key={host}
-                      className="rounded-xl border border-royalGold/40 bg-white px-5 py-4 font-amiri text-2xl font-bold text-elegantBlack shadow-sm"
+                      className="rounded-xl border border-antiqueGold/40 bg-gradient-to-b from-antiqueGold/15 to-transparent px-5 py-4 font-amiri text-2xl font-bold text-ivory"
                     >
                       {host}
                     </div>
                   ))}
                 </div>
 
-                <p className="mx-auto mt-6 max-w-lg font-cairo text-base font-semibold leading-relaxed text-elegantBlack/90 sm:text-lg">
+                <p className="mx-auto mt-6 max-w-lg font-cairo text-base font-semibold leading-relaxed text-ivory/90 sm:text-lg">
                   {weddingConfig.families.invitationText}
                 </p>
               </OrnamentalIvoryCard>
@@ -240,7 +240,7 @@ export function App() {
                 onClick={() => window.scrollTo({ top: 0, behavior: 'smooth' })}
                 aria-label="العودة للأعلى"
                 title="العودة للأعلى"
-                className="flex h-11 w-11 items-center justify-center rounded-full border border-antiqueGold/60 bg-burgundy/90 text-ivory shadow-lg backdrop-blur-md transition hover:scale-105"
+                className="flex h-11 w-11 items-center justify-center rounded-full border border-antiqueGold/60 bg-gradient-to-b from-royalGold/80 to-antiqueGold/60 text-elegantBlack shadow-lg backdrop-blur-md transition hover:scale-105"
               >
                 <ArrowUp className="h-5 w-5" />
               </button>
