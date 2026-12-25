@@ -31,6 +31,23 @@
   }
 }
 
+@keyframes cinematicReveal {
+  0% {
+    opacity: 0;
+    transform: translateY(28px) scale(0.97);
+    filter: blur(6px);
+  }
+  100% {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+    filter: blur(0);
+  }
+}
+
+.animate-cinematic {
+  animation: cinematicReveal 0.9s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
 .royal-gold-text {
   background: linear-gradient(135deg, #d4af72 0%, #fff2cc 48%, #e5be75 75%, #b88632 100%);
   -webkit-background-clip: text;

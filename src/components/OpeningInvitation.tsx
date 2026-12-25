@@ -3,21 +3,30 @@ import { Volume2, VolumeX } from 'lucide-react';
 import { weddingConfig } from '../data/weddingConfig';
 
 interface OpeningInvitationProps {
+  onStartExit: () => void;
   onComplete: () => void;
 }
 
-export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete }) => {
+export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
+  onStartExit,
+  onComplete,
+}) => {
   const videoRef = useRef<HTMLVideoElement | null>(null);
   const completedRef = useRef(false);
 
   const [hasStarted, setHasStarted] = useState(false);
+  const [isExiting, setIsExiting] = useState(false);
   const [isMuted, setIsMuted] = useState(false);
   const [videoError, setVideoError] = useState(false);
 
   const finishOpening = () => {
     if (completedRef.current) return;
     completedRef.current = true;
-    onComplete();
+    setIsExiting(true);
+    onStartExit();
+    window.setTimeout(() => {
+      onComplete();
+    }, 750);
   };
 
   const handleVideoClick = () => {
@@ -73,9 +82,9 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
           handleVideoClick();
         }
       }}
-      className={`fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-elegantBlack ${
+      className={`fixed inset-0 z-50 h-[100dvh] w-screen overflow-hidden bg-elegantBlack transition-all duration-700 ease-out ${
         !hasStarted ? 'cursor-pointer' : ''
-      }`}
+      } ${isExiting ? 'pointer-events-none scale-105 opacity-0' : 'scale-100 opacity-100'}`}
     >
       {/* Full-Screen Video 1 — Click anywhere directly on the video to start */}
       <video
@@ -112,7 +121,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
       )}
 
       {/* Minimal Controls shown ONLY after clicking to play */}
-      {hasStarted && !videoError && (
+      {hasStarted && !videoError && !isExiting && (
         <div className="fixed bottom-6 left-6 right-6 z-20 flex items-center justify-between">
           <button
             type="button"
@@ -132,7 +141,6 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({ onComplete
           </button>
         </div>
       )}
-
     </section>
   );
 };

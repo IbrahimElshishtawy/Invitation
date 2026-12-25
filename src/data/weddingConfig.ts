@@ -18,14 +18,6 @@ export interface WeddingEventConfig {
   embedMapUrl: string;
 }
 
-export interface GalleryItemConfig {
-  id: string;
-  titleAr: string;
-  subtitleEn: string;
-  imageUrl: string;
-  aspect: 'tall' | 'wide' | 'square';
-}
-
 export const weddingConfig = {
   monogram: 'N & A',
   timezone: 'Africa/Cairo',
@@ -81,30 +73,4 @@ export const weddingConfig = {
     openingVideo: './assets/video/video1.mp4',
     backgroundVideo: './assets/video/video2.mp4',
   },
-  /**
-   * معرض الذكريات — أضف مسارات الصور داخل public/assets/images/ لتظهر تلقائياً بالحجم الكامل عند الضغط.
-   */
-  gallery: [
-    {
-      id: 'mem-1',
-      titleAr: 'بداية الحكاية',
-      subtitleEn: 'The Beginning',
-      imageUrl: './assets/images/memory-1.jpg',
-      aspect: 'tall',
-    },
-    {
-      id: 'mem-2',
-      titleAr: 'ليلة الحناء',
-      subtitleEn: 'Henna Eve',
-      imageUrl: './assets/images/memory-2.jpg',
-      aspect: 'wide',
-    },
-    {
-      id: 'mem-3',
-      titleAr: 'عهد المودة والرحمة',
-      subtitleEn: 'Forever Promise',
-      imageUrl: './assets/images/memory-3.jpg',
-      aspect: 'square',
-    },
-  ] as GalleryItemConfig[],
 };

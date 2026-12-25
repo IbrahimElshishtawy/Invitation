@@ -7,7 +7,6 @@ import { GoldDivider, GoldParticles } from './components/RoyalOrnaments';
 import { DualCountdown } from './components/DualCountdown';
 import { EventPlaque } from './components/EventPlaque';
 import { LocationsSection } from './components/LocationsSection';
-import { EditorialGallery } from './components/EditorialGallery';
 import { GuestbookSection } from './components/GuestbookSection';
 import { RsvpSection } from './components/RsvpSection';
 import { OrnamentalIvoryCard, RoyalGlassCard } from './components/cards/RoyalCardSystem';
@@ -22,6 +21,7 @@ export function App() {
       return false;
     }
   });
+  const [showMainUnderneath, setShowMainUnderneath] = useState<boolean>(() => hasCompletedOpening);
 
   const [bgMuted, setBgMuted] = useState(true);
   const [showBackToTop, setShowBackToTop] = useState(false);
@@ -51,6 +51,7 @@ export function App() {
     } catch {
       // Ignore
     }
+    setShowMainUnderneath(false);
     setHasCompletedOpening(false);
   };
 
@@ -83,16 +84,19 @@ export function App() {
     <div className="relative min-h-screen w-full overflow-x-hidden bg-elegantBlack text-ivory">
       {/* Stage 1: Cinematic Opening Invitation */}
       {!hasCompletedOpening && (
-        <OpeningInvitation onComplete={handleOpeningComplete} />
+        <OpeningInvitation
+          onStartExit={() => setShowMainUnderneath(true)}
+          onComplete={handleOpeningComplete}
+        />
       )}
 
-      {/* Stage 2: Main Royal Wedding Experience */}
-      {hasCompletedOpening && (
+      {/* Stage 2: Main Royal Wedding Experience (mounts seamlessly underneath during cross-fade) */}
+      {(hasCompletedOpening || showMainUnderneath) && (
         <>
           <BackgroundVideo isMuted={bgMuted} />
           <GoldParticles />
 
-          <main className="relative z-20">
+          <main className="relative z-20 animate-cinematic">
             {/* 1. Hero Wedding Section */}
             <section
               id="hero"
@@ -185,9 +189,6 @@ export function App() {
 
             {/* 6. Location & Directions */}
             <LocationsSection />
-
-            {/* Editorial Memories Gallery */}
-            <EditorialGallery />
 
             {/* 7. Guestbook */}
             <GuestbookSection />
