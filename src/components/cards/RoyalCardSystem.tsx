@@ -33,8 +33,8 @@ function useCinematicReveal<T extends HTMLElement>() {
   }, []);
 
   const revealClass = visible
-    ? 'translate-y-0 scale-100 opacity-100 blur-0'
-    : 'translate-y-8 scale-[0.97] opacity-0 blur-[5px]';
+    ? 'translate-y-0 opacity-100'
+    : 'translate-y-6 opacity-0';
 
   return { ref, revealClass };
 }

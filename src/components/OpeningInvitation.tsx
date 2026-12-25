@@ -75,7 +75,7 @@ export const OpeningInvitation: React.FC<OpeningInvitationProps> = ({
         ref={videoRef}
         src={weddingConfig.media.openingVideo}
         playsInline
-        preload="auto"
+        preload="metadata"
         onEnded={finishOpening}
         onError={() => setVideoError(true)}
         className="absolute inset-0 h-full w-full object-cover"

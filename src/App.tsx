@@ -1,5 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
-import { ArrowUp, ChevronDown, RotateCcw, Share2, Volume2, VolumeX, Check, Phone } from 'lucide-react';
+import { ArrowUp, ChevronDown, RotateCcw, Share2, Volume2, VolumeX, Check } from 'lucide-react';
 import { weddingConfig } from './data/weddingConfig';
 import { OpeningInvitation } from './components/OpeningInvitation';
 import { BackgroundVideo } from './components/BackgroundVideo';
@@ -106,7 +106,7 @@ export function App() {
         ref={musicRef}
         src={weddingConfig.media.backgroundMusic}
         loop
-        preload="auto"
+        preload="none"
       />
 
       {/* Stage 1: Cinematic Opening Invitation */}
@@ -292,22 +292,18 @@ export function App() {
               </RoyalGlassCard>
             </footer>
 
-            {/* Developer Contact Bottom Bar */}
-            <div className="w-full border-t border-antiqueGold/30 bg-black/55 px-4 py-4 backdrop-blur-md">
-              <div className="mx-auto flex max-w-4xl flex-col items-center justify-between gap-2 text-center sm:flex-row">
-                <p className="font-cairo text-xs font-medium text-ivory/85 sm:text-sm">
-                  تصميم وتطوير:{' '}
-                  <span className="font-bold text-antiqueGold">المهندس إبراهيم الششتاوي</span>
-                </p>
-                <a
-                  href="tel:01223070571"
-                  dir="ltr"
-                  className="inline-flex items-center gap-2 rounded-full border border-antiqueGold/45 bg-antiqueGold/10 px-4 py-1.5 font-cairo text-xs font-semibold text-antiqueGold transition hover:bg-antiqueGold/20 sm:text-sm"
-                >
-                  <Phone className="h-3.5 w-3.5" />
-                  <span>01223070571</span>
-                </a>
-              </div>
+            {/* Developer Signature Bottom Bar */}
+            <div className="w-full border-t border-antiqueGold/25 bg-black/50 px-4 py-5 text-center backdrop-blur-sm">
+              <a
+                href="https://ibrahimelshishtawy.github.io/"
+                target="_blank"
+                rel="noopener noreferrer"
+                dir="ltr"
+                className="royal-gold-text inline-block text-3xl tracking-wide transition duration-300 hover:scale-105 sm:text-4xl"
+                style={{ fontFamily: "'Great Vibes', 'Cormorant Garamond', cursive" }}
+              >
+                Ibrahim Elshishtawy
+              </a>
             </div>
           </main>
 
