@@ -20,52 +20,66 @@ export const EventPlaque: React.FC<EventPlaqueProps> = ({ event, sectionId }) =>
         <CornerRoseOrnament className="absolute right-1 top-1 h-20 w-20 sm:h-24 sm:w-24" />
         <CornerRoseOrnament className="absolute left-1 top-1 h-20 w-20 -scale-x-100 sm:h-24 sm:w-24" />
 
-        <p className="font-tajawal text-xs font-semibold tracking-widest text-royalGold">
+        <span className="inline-block rounded-full border border-royalGold/40 bg-royalGold/10 px-4 py-1 font-tajawal text-xs font-bold tracking-wider text-burgundy">
           {event.subtitle}
-        </p>
+        </span>
 
-        <h2 className="mt-2 font-amiri text-3xl font-bold text-burgundy sm:text-4xl">
+        <h2 className="mt-3 font-amiri text-4xl font-bold text-burgundy sm:text-5xl">
           {event.title}
         </h2>
 
-        <GoldDivider className="my-5" />
+        <GoldDivider className="my-6" />
 
-        <div className="mx-auto max-w-md space-y-4 font-cairo text-base text-elegantBlack">
-          <div className="flex items-center justify-center gap-2.5 text-lg font-bold text-burgundy">
-            <Calendar className="h-5 w-5 shrink-0 text-royalGold" />
-            <span>{event.dateDisplay}</span>
+        {/* Structured Info Grid for Maximum Clarity */}
+        <div className="mx-auto grid max-w-xl grid-cols-1 gap-4 sm:grid-cols-2">
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-royalGold/40 bg-white px-5 py-4 shadow-sm">
+            <Calendar className="h-6 w-6 text-royalGold" />
+            <span className="mt-2 font-tajawal text-xs font-semibold text-elegantBlack/60">
+              التاريخ
+            </span>
+            <span className="mt-1 font-cairo text-lg font-bold text-burgundy">
+              {event.dateDisplay}
+            </span>
           </div>
 
-          <div className="flex items-center justify-center gap-2.5 text-sm font-semibold text-elegantBlack/85">
-            <Clock className="h-4 w-4 shrink-0 text-royalGold" />
-            <span>{event.timeDisplay}</span>
-          </div>
-
-          <div className="rounded-2xl border border-royalGold/35 bg-white/75 px-4 py-4">
-            <div className="flex items-center justify-center gap-2 font-amiri text-xl font-bold text-burgundy">
-              <MapPin className="h-5 w-5 shrink-0 text-deepRed" />
-              <span>{event.venueName}</span>
-            </div>
-            <p className="mt-1 font-cairo text-sm text-elegantBlack/80">{event.address}</p>
+          <div className="flex flex-col items-center justify-center rounded-2xl border border-royalGold/40 bg-white px-5 py-4 shadow-sm">
+            <Clock className="h-6 w-6 text-royalGold" />
+            <span className="mt-2 font-tajawal text-xs font-semibold text-elegantBlack/60">
+              الموعد
+            </span>
+            <span className="mt-1 font-cairo text-lg font-bold text-burgundy">
+              {event.timeDisplay}
+            </span>
           </div>
         </div>
 
-        <div className="mt-7 flex flex-wrap items-center justify-center gap-3">
+        {/* Venue Box */}
+        <div className="mx-auto mt-4 max-w-xl rounded-2xl border border-royalGold/45 bg-white px-6 py-5 shadow-sm">
+          <div className="flex items-center justify-center gap-2 font-amiri text-2xl font-bold text-burgundy">
+            <MapPin className="h-5 w-5 shrink-0 text-deepRed" />
+            <span>{event.venueName}</span>
+          </div>
+          <p className="mt-1.5 font-cairo text-base font-semibold text-elegantBlack/85">
+            {event.address}
+          </p>
+        </div>
+
+        <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
           {event.googleMapsUrl ? (
             <a
               href={event.googleMapsUrl}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-2.5 font-cairo text-sm font-semibold text-ivory transition hover:bg-deepRed"
+              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3 font-cairo text-sm font-bold text-ivory shadow-md transition hover:bg-deepRed"
             >
               <MapPin className="h-4 w-4" />
-              <span>عرض الموقع</span>
+              <span>عرض الموقع على الخريطة</span>
             </a>
           ) : (
             <button
               type="button"
               onClick={scrollToLocations}
-              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-6 py-2.5 font-cairo text-sm font-semibold text-ivory transition hover:bg-deepRed"
+              className="inline-flex items-center gap-2 rounded-full bg-burgundy px-7 py-3 font-cairo text-sm font-bold text-ivory shadow-md transition hover:bg-deepRed"
             >
               <MapPin className="h-4 w-4" />
               <span>تفاصيل الموقع</span>
@@ -75,7 +89,7 @@ export const EventPlaque: React.FC<EventPlaqueProps> = ({ event, sectionId }) =>
           <button
             type="button"
             onClick={() => downloadEventIcs(event)}
-            className="inline-flex items-center gap-2 rounded-full border border-royalGold bg-ivory px-6 py-2.5 font-cairo text-sm font-semibold text-elegantBlack transition hover:bg-royalGold/15"
+            className="inline-flex items-center gap-2 rounded-full border-2 border-royalGold bg-white px-7 py-3 font-cairo text-sm font-bold text-elegantBlack transition hover:bg-royalGold/15"
           >
             <CalendarPlus className="h-4 w-4 text-royalGold" />
             <span>إضافة إلى التقويم</span>

@@ -154,19 +154,27 @@ export function App() {
               className="mx-auto w-full max-w-3xl px-4 py-12"
             >
               <div className="royal-ivory-card rounded-3xl px-6 py-10 text-center text-elegantBlack sm:px-12 sm:py-12">
-                <p className="font-amiri text-2xl font-bold text-burgundy sm:text-3xl">
-                  {weddingConfig.families.title}
+                <p className="font-tajawal text-xs font-bold tracking-widest text-royalGold">
+                  دعوة كريمة
                 </p>
+                <h2 className="mt-2 font-amiri text-3xl font-bold text-burgundy sm:text-4xl">
+                  {weddingConfig.families.title}
+                </h2>
 
-                <GoldDivider className="my-5" />
+                <GoldDivider className="my-6" />
 
-                <div className="space-y-2 font-amiri text-2xl font-bold text-elegantBlack sm:text-3xl">
+                <div className="mx-auto grid max-w-xl grid-cols-1 gap-3 sm:grid-cols-2">
                   {weddingConfig.families.hosts.map((host) => (
-                    <p key={host}>{host}</p>
+                    <div
+                      key={host}
+                      className="rounded-2xl border border-royalGold/40 bg-white px-5 py-4 font-amiri text-2xl font-bold text-elegantBlack shadow-sm"
+                    >
+                      {host}
+                    </div>
                   ))}
                 </div>
 
-                <p className="mx-auto mt-5 max-w-lg font-cairo text-base leading-relaxed text-elegantBlack/85 sm:text-lg">
+                <p className="mx-auto mt-6 max-w-lg font-cairo text-base font-semibold leading-relaxed text-elegantBlack/90 sm:text-lg">
                   {weddingConfig.families.invitationText}
                 </p>
               </div>
